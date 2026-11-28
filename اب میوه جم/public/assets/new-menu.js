@@ -7,6 +7,8 @@ const novaClear = document.querySelector("#nova-clear-search");
 const novaEmpty = document.querySelector("#nova-empty");
 const novaStatus = document.querySelector("#nova-search-status");
 const novaControls = document.querySelector("#nova-controls");
+const novaHeader = document.querySelector(".nova-header");
+const novaTopLink = document.querySelector(".nova-to-top");
 const novaHeroPicker = document.querySelector(".nova-hero-picker");
 const novaHeroStage = document.querySelector(".nova-hero-stage");
 const novaHeroButtons = [...novaHeroPicker.querySelectorAll("button[aria-controls]")];
@@ -55,13 +57,23 @@ novaGridButtons.forEach((button) => {
     }
   });
 });
-novaCompactGrid.addEventListener("change", updateNovaGridButtons);
-updateNovaGridButtons();
-novaGridPicker.hidden = false;
+const updateNovaControlsPosition = () => {
+  const headerHeight = novaHeader.getBoundingClientRect().height;
+  novaControls.toggleAttribute("data-stuck", !novaCompactGrid.matches && novaControls.getBoundingClientRect().top <= headerHeight);
+  novaTopLink.hidden = window.scrollY < headerHeight;
+};
 
-const novaTopLink = document.querySelector(".nova-to-top");
+const updateNovaResponsiveControls = () => {
+  if (novaCompactGrid.matches) novaControls.before(novaForm);
+  else if (novaForm.parentElement !== novaControls) novaControls.prepend(novaForm);
+  updateNovaGridButtons();
+  updateNovaControlsPosition();
+};
+novaGridPicker.hidden = false;
+novaCompactGrid.addEventListener("change", updateNovaResponsiveControls);
+updateNovaResponsiveControls();
+
 const novaBrand = document.querySelector(".nova-brand");
-const novaHeader = document.querySelector(".nova-header");
 const novaThemeToggle = document.querySelector("#nova-theme-toggle");
 const novaThemePanel = document.querySelector("#nova-theme-panel");
 const novaThemeOptions = [...novaThemePanel.querySelectorAll("[data-nova-theme]")];
@@ -117,10 +129,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([header]) => {
-    novaTopLink.hidden = header.isIntersecting;
-  }).observe(novaHeader);
-
   let readyToReveal = false;
   const productObserver = new IntersectionObserver((entries) => {
     const canAnimate = readyToReveal && !novaReducedMotion.matches && !novaSearch.value.trim();
@@ -186,11 +194,18 @@ novaClear.addEventListener("click", () => { resetNovaSearch(); novaSearch.focus(
 document.querySelector("#nova-show-all").addEventListener("click", () => { resetNovaSearch(); novaSearch.focus(); });
 
 const updateNovaNavHeight = () => {
-  document.body.style.setProperty("--nova-nav-height", `${novaControls.getBoundingClientRect().height}px`);
+  const headerHeight = novaHeader.getBoundingClientRect().height;
+  const controlsHeight = novaControls.getBoundingClientRect().height;
+  document.body.style.setProperty("--nova-nav-height", `${headerHeight + controlsHeight}px`);
 };
 updateNovaNavHeight();
-if ("ResizeObserver" in window) new ResizeObserver(updateNovaNavHeight).observe(novaControls);
-else window.addEventListener("resize", updateNovaNavHeight);
+window.addEventListener("scroll", updateNovaControlsPosition, { passive: true });
+window.addEventListener("resize", updateNovaControlsPosition);
+if ("ResizeObserver" in window) {
+  const novaNavObserver = new ResizeObserver(updateNovaNavHeight);
+  novaNavObserver.observe(novaHeader);
+  novaNavObserver.observe(novaControls);
+} else window.addEventListener("resize", updateNovaNavHeight);
 
 document.querySelectorAll("[data-menu-jump]").forEach((link) => {
   link.addEventListener("click", (event) => {

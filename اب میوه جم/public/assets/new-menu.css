@@ -48,7 +48,8 @@
 }
 .nova-menu {
   --nova-white: #ffffff;
-  --nova-nav-height: 136px;
+  --nova-header-height: 76px;
+  --nova-nav-height: 162px;
   background: var(--nova-paper);
   color: var(--nova-ink);
   font-family: "Vazirmatn", Tahoma, sans-serif;
@@ -60,7 +61,7 @@
 .nova-shell { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
 .nova-skip { position: fixed; top: 8px; right: 16px; z-index: 50; padding: 12px 20px; border-radius: 12px; background: var(--nova-accent); color: var(--nova-white); transform: translateY(-150%); }
 .nova-skip:focus { transform: translateY(0); }
-.nova-header { position: relative; z-index: 40; display: grid; min-height: 76px; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; border-bottom: 1px solid var(--nova-line); }
+.nova-header { position: sticky; top: 0; z-index: 40; display: grid; min-height: var(--nova-header-height); grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; border-bottom: 1px solid var(--nova-line); background: var(--nova-paper); }
 .nova-brand { grid-area: 1 / 2; display: inline-flex; min-height: 48px; align-items: center; gap: 6px; color: var(--nova-ink); text-decoration: none; }
 .nova-brand svg { width: 32px; height: 32px; fill: currentColor; stroke: none; }
 .nova-brand span { font-size: 2rem; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
@@ -130,11 +131,14 @@
 @keyframes nova-product-enter {
   from { transform: translateY(10px); opacity: .35; }
 }
-.nova-controls { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto; grid-template-areas: "search categories layout"; gap: 16px; align-items: center; margin-top: 24px; padding: 18px 0; border-bottom: 1px solid var(--nova-line); background: var(--nova-paper); }
+.nova-controls { --nova-search-width: 240px; position: sticky; top: var(--nova-header-height); z-index: 20; display: grid; grid-template-columns: minmax(0, var(--nova-search-width)) minmax(0, 1fr); grid-template-areas: "search categories"; gap: 16px; align-items: center; margin-top: 24px; padding: 18px 0; border-bottom: 1px solid var(--nova-line); background: var(--nova-paper); }
+.nova-controls[data-stuck] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "categories"; }
+.nova-controls[data-stuck] .nova-search { display: none; }
 .nova-search { grid-area: search; }
 .nova-tabs { grid-area: categories; }
-.nova-grid-picker { grid-area: layout; display: flex; direction: ltr; justify-self: end; }
-.nova-grid-picker button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--nova-muted); cursor: pointer; }
+.nova-grid-picker { display: flex; width: fit-content; margin-block-start: 12px; margin-inline: auto; direction: ltr; }
+.nova-grid-picker:not([hidden]) + .nova-controls { margin-top: 0; }
+.nova-grid-picker button { display: grid; width: 38px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--nova-muted); cursor: pointer; }
 .nova-grid-picker button:hover { background: var(--nova-hover); }
 .nova-grid-picker button:focus-visible { outline-offset: -3px; }
 .nova-grid-picker button[aria-pressed="true"] { color: var(--nova-ink); }
@@ -148,9 +152,10 @@
   mask-composite: intersect;
 }
 .nova-search { display: flex; min-width: 0; min-height: 48px; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--nova-line); }
-.nova-search:focus-within { border-bottom-color: var(--nova-accent); box-shadow: inset 0 -1px var(--nova-accent); }
 .nova-search > svg { color: var(--nova-muted); }
-.nova-search input { width: 100%; min-width: 0; padding-block: 12px; border: 0; outline: 0; background: transparent; color: var(--nova-ink); font: inherit; font-size: .8125rem; }
+.nova-search input { width: 100%; min-width: 0; padding-block: 12px; border: 0; outline: 0; appearance: none; -webkit-appearance: none; background: transparent; color: var(--nova-ink); font: inherit; font-size: .75rem; }
+.nova-menu .nova-search input:focus-visible { outline: 0; }
+.nova-search input::-webkit-search-decoration { display: none; }
 .nova-search input::-webkit-search-cancel-button { display: none; }
 .nova-search input::placeholder { color: var(--nova-muted); }
 .nova-search button { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; margin-inline-end: -10px; border: 0; border-radius: 10px; background: transparent; color: var(--nova-muted); cursor: pointer; }
@@ -209,11 +214,11 @@
 .nova-to-top:hover { background: var(--nova-deep); }
 
 @media (max-width: 960px) {
-  .nova-controls { grid-template-columns: minmax(0, 210px) minmax(0, 1fr) auto; gap: 12px; }
+  .nova-controls { --nova-search-width: 210px; gap: 12px; }
   .nova-product-grid { gap: 18px; }
 }
 @media (max-width: 700px) {
-  .nova-header { min-height: 62px; }
+  .nova-menu { --nova-header-height: 62px; --nova-nav-height: 127px; }
   .nova-hero-picker { min-height: 60px; }
   .nova-hero-picker > span, .nova-hero-options button { font-size: .78rem; }
   .nova-hero-options button { padding-inline: 8px; }
@@ -228,8 +233,12 @@
   .nova-hero--berry .nova-hero-art { object-position: 13% center; }
   .nova-hero--green .nova-hero-copy { padding-block: 32px 20px; }
   .nova-hero--green h1 { font-size: clamp(2rem, 8vw, 3.1rem); }
-  .nova-controls { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "search layout" "categories categories"; gap: 8px; margin-top: 16px; padding: 12px 0 4px; }
-  .nova-search input { font-size: .875rem; }
+  .nova-controls { grid-template-columns: minmax(0, 1fr); grid-template-areas: "search" "categories"; gap: 8px; margin-top: 16px; padding: 12px 0 4px; }
+  .nova-grid-picker + .nova-search { margin-top: 12px; }
+  .nova-search + .nova-controls { grid-template-areas: "categories"; margin-top: 0; }
+  .nova-search { position: relative; justify-content: center; gap: 6px; padding-inline: 0; }
+  .nova-search input { width: min(11.25rem, calc(100% - 116px)); font-size: .75rem; text-align: center; }
+  .nova-search button { position: absolute; inset-inline-end: 0; margin-inline-end: 0; }
   .nova-tabs { margin-inline: -4px; }
   .nova-tabs a { padding-inline: 14px; font-size: .8125rem; }
   .nova-catalog { --nova-columns: 2; }
@@ -257,5 +266,5 @@
   .nova-hero-options button { padding-inline: 6px; }
   .nova-product-grid { column-gap: 14px; }
   .nova-product-price strong { font-size: 1rem; }
-  .nova-controls { grid-template-columns: minmax(0, 1fr); grid-template-areas: "search" "layout" "categories"; row-gap: 4px; }
+  .nova-controls { row-gap: 4px; }
 }
