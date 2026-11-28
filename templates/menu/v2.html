@@ -54,13 +54,13 @@
         </div>
       </header>
       <div class="menu-hero-content">
-        <h1 id="menu-title">{{ hero_line_one }}<br>{{ hero_line_two }}</h1>
-        <ul class="menu-hero-benefits" aria-label="ویژگی‌های {{ brand_label }}">
+        <h1 id="menu-title"><span data-skeleton-text>{{ hero_line_one }}<br>{{ hero_line_two }}</span></h1>
+        <ul class="menu-hero-benefits" data-skeleton-detail aria-label="ویژگی‌های {{ brand_label }}">
           {% for icon, label in hero_benefits %}<li><span>{{ icon }}</span>{{ label }}</li>{% endfor %}
         </ul>
       </div>
 
-      <form class="menu-search" role="search" id="menu-search-form">
+      <form class="menu-search" data-skeleton-box role="search" id="menu-search-form">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
         <label class="sr-only" for="menu-search-input">جستجو در منو</label>
         <input id="menu-search-input" type="search" placeholder="{{ search_placeholder }}" autocomplete="off">
@@ -73,11 +73,11 @@
   </section>
 
   <nav class="category-scroll" aria-label="دسته‌بندی منو">
-    <button class="category-chip is-active" type="button" data-category="همه" aria-pressed="true">
+    <button class="category-chip is-active" data-skeleton-box type="button" data-category="همه" aria-pressed="true">
       <span class="category-label">همه</span>
     </button>
     {% for group in menu_groups %}
-    <button class="category-chip" type="button" data-category="{{ group.name }}" aria-pressed="false">
+    <button class="category-chip" data-skeleton-box type="button" data-category="{{ group.name }}" aria-pressed="false">
       <span class="category-label">{{ group.name }}</span>
     </button>
     {% endfor %}
@@ -93,18 +93,18 @@
         <article class="category-feature" data-feature-panel>
           <div class="feature-copy">
             <header class="category-heading">
-              <h3>{{ group.name }}</h3>
-              <span class="category-count">{{ group.items|length }} طعم</span>
+              <h3><span data-skeleton-text>{{ group.name }}</span></h3>
+              <span class="category-count" data-skeleton-box>{{ group.items|length }} طعم</span>
             </header>
             <div class="feature-title">
-              <h4 data-feature-name>{{ featured.name }}</h4>
-              <span class="product-badge" data-feature-badge{% if not featured.badge %} hidden{% endif %}>{{ featured.badge }}</span>
+              <h4><span data-skeleton-text data-feature-name>{{ featured.name }}</span></h4>
+              <span class="product-badge" data-skeleton-box data-feature-badge{% if not featured.badge %} hidden{% endif %}>{{ featured.badge }}</span>
             </div>
-            <p class="feature-description" data-feature-description>{{ featured.description }}</p>
-            {% if featured.price %}<p class="feature-price"><strong data-feature-price>{{ featured.price }}</strong><span>هزار تومان</span></p>{% endif %}
+            <p class="feature-description"><span data-skeleton-text data-feature-description>{{ featured.description }}</span></p>
+            {% if featured.price %}<p class="feature-price"><strong data-skeleton-text data-feature-price>{{ featured.price }}</strong><span>هزار تومان</span></p>{% endif %}
           </div>
           <div class="feature-art">
-            <img data-feature-image src="{% static featured.image %}" alt="{{ featured.name }}">
+            <img data-skeleton-image data-feature-image src="{% static featured.image %}" alt="{{ featured.name }}">
           </div>
         </article>
 
@@ -120,8 +120,8 @@
                   data-image="{% static item.image %}"
                   data-search="{{ item.name }} {{ item.description }} {{ item.category }}"
                   aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-            <img src="{% static item.image %}" alt="" loading="lazy">
-            <span><strong>{{ item.name }}</strong>{% if item.price %}<small>{{ item.price }} هزار تومان</small>{% else %}<small>قیمت اعلام نشده</small>{% endif %}</span>
+            <img data-skeleton-image src="{% static item.image %}" alt="" loading="lazy">
+            <span><strong data-skeleton-text>{{ item.name }}</strong>{% if item.price %}<small data-skeleton-text>{{ item.price }} هزار تومان</small>{% else %}<small data-skeleton-text>قیمت اعلام نشده</small>{% endif %}</span>
           </button>
           {% endfor %}
         </div>
@@ -139,9 +139,9 @@
     <div class="footer-message">
       <p>{{ footer_kicker }}</p>
       <h2>{{ footer_line_one }}<br>{{ footer_line_two }} <span>{{ footer_emphasis }}</span></h2>
-      <p class="footer-note">{{ footer_note }}</p>
+      <p class="footer-note"><span data-skeleton-text>{{ footer_note }}</span></p>
     </div>
-    <div class="loyalty-card" aria-label="باشگاه مشتریان">
+    <div class="loyalty-card" data-skeleton-box aria-label="باشگاه مشتریان">
       <span class="loyalty-brand">{{ shop_name }}</span>
       <span class="qr-placeholder" aria-hidden="true">▦</span>
       <strong>باشگاه مشتریان</strong>

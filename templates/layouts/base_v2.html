@@ -9,6 +9,7 @@
   <title>{{ shop_name }}</title>
   <link rel="stylesheet" href="{% static 'menu/menu-v2.css' %}">
   {% block styles %}{% endblock %}
+  {% include "layouts/skeleton.html" %}
 </head>
 <body class="{% block body_class %}{% endblock %}" {% block body_attributes %}{% endblock %}>
   {% block content %}{% endblock %}
