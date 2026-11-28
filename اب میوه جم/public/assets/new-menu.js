@@ -25,7 +25,8 @@ novaHeroButtons.forEach((button, activeIndex) => {
 });
 
 const normalizeNovaText = (value) => value.normalize("NFKC").replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").replace(/\s+/g, " ").trim().toLocaleLowerCase("fa");
-const novaMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const novaReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const novaMotion = () => novaReducedMotion.matches ? "auto" : "smooth";
 
 const novaCatalog = document.querySelector("#menu-catalog");
 const novaGridPicker = document.querySelector(".nova-grid-picker");
@@ -61,9 +62,92 @@ novaGridPicker.hidden = false;
 const novaTopLink = document.querySelector(".nova-to-top");
 const novaBrand = document.querySelector(".nova-brand");
 const novaHeader = document.querySelector(".nova-header");
-new IntersectionObserver(([header]) => {
-  novaTopLink.hidden = header.isIntersecting;
-}).observe(novaHeader);
+const novaThemeToggle = document.querySelector("#nova-theme-toggle");
+const novaThemePanel = document.querySelector("#nova-theme-panel");
+const novaThemeOptions = [...novaThemePanel.querySelectorAll("[data-nova-theme]")];
+const novaThemeColor = document.querySelector('meta[name="theme-color"]');
+const novaThemeStorageKey = "jam-menu-theme";
+
+const setNovaTheme = (theme) => {
+  document.body.dataset.theme = theme;
+  novaThemeOptions.forEach((option) => {
+    option.setAttribute("aria-pressed", String(option.dataset.novaTheme === theme));
+  });
+  novaThemeColor.content = getComputedStyle(document.body).getPropertyValue("--nova-paper").trim();
+};
+
+const setNovaThemePanelOpen = (open) => {
+  novaThemeToggle.setAttribute("aria-expanded", String(open));
+  novaThemePanel.hidden = !open;
+};
+
+try {
+  const savedTheme = localStorage.getItem(novaThemeStorageKey);
+  if (novaThemeOptions.some((option) => option.dataset.novaTheme === savedTheme)) setNovaTheme(savedTheme);
+} catch {
+  // The default palette also works when browser storage is unavailable.
+}
+
+novaThemeToggle.hidden = false;
+novaThemeToggle.addEventListener("click", () => setNovaThemePanelOpen(novaThemePanel.hidden));
+novaThemeOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    const theme = option.dataset.novaTheme;
+    setNovaTheme(theme);
+    setNovaThemePanelOpen(false);
+    novaThemeToggle.focus();
+    try {
+      localStorage.setItem(novaThemeStorageKey, theme);
+    } catch {
+      // The selected palette remains active for this visit.
+    }
+  });
+});
+const dismissNovaThemePanel = ({ target }) => {
+  if (!novaThemePanel.hidden && !novaThemeToggle.contains(target) && !novaThemePanel.contains(target)) {
+    setNovaThemePanelOpen(false);
+  }
+};
+document.addEventListener("click", dismissNovaThemePanel);
+document.addEventListener("focusin", dismissNovaThemePanel);
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || novaThemePanel.hidden) return;
+  setNovaThemePanelOpen(false);
+  novaThemeToggle.focus();
+});
+
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([header]) => {
+    novaTopLink.hidden = header.isIntersecting;
+  }).observe(novaHeader);
+
+  let readyToReveal = false;
+  const productObserver = new IntersectionObserver((entries) => {
+    const canAnimate = readyToReveal && !novaReducedMotion.matches && !novaSearch.value.trim();
+    const controlsBottom = novaControls.getBoundingClientRect().bottom;
+    let revealed = 0;
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || !entry.intersectionRect.height) return;
+      const card = entry.target;
+      productObserver.unobserve(card);
+      if (!canAnimate || entry.intersectionRect.bottom <= controlsBottom) return;
+
+      card.style.setProperty("--nova-reveal-delay", `${Math.min(revealed, 3) * 20}ms`);
+      card.setAttribute("data-revealing", "");
+      revealed += 1;
+    });
+    readyToReveal = true;
+  }, { threshold: [0, 0.01] });
+  novaCards.forEach((card) => productObserver.observe(card));
+
+  const clearProductReveal = ({ animationName, target }) => {
+    if (animationName !== "nova-product-enter") return;
+    target.removeAttribute("data-revealing");
+    target.style.removeProperty("--nova-reveal-delay");
+  };
+  novaCatalog.addEventListener("animationend", clearProductReveal);
+  novaCatalog.addEventListener("animationcancel", clearProductReveal);
+}
 novaTopLink.addEventListener("click", (event) => {
   event.preventDefault();
   novaBrand.focus({ preventScroll: true });

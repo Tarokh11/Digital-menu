@@ -8,7 +8,7 @@
   <meta name="description" content="منوی آب میوه جم؛ آبمیوه، ویتامینه، اسموتی، شیک، آیس‌پک و بستنی.">
   <title>منوی آب میوه جم</title>
   <link rel="stylesheet" href="assets/base.css">
-  <link rel="stylesheet" href="assets/new-menu.css?v=c01a1616ac3d">
+  <link rel="stylesheet" href="assets/new-menu.css?v=1d6b789c8347">
 
 <link rel="stylesheet" href="assets/skeleton.css">
 <script src="assets/skeleton.js"></script>
@@ -19,6 +19,24 @@
 <a class="nova-skip" href="#menu-catalog">رفتن به منو</a>
 <div class="nova-shell" id="top">
   <header class="nova-header">
+    <button class="nova-theme-toggle" id="nova-theme-toggle" type="button" aria-label="تم رنگی" aria-expanded="false" aria-controls="nova-theme-panel" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="nova-theme-panel" id="nova-theme-panel" role="group" aria-labelledby="nova-theme-title" hidden>
+      <h2 id="nova-theme-title">تم رنگی</h2>
+      <button class="nova-theme-option" type="button" data-nova-theme="forest" aria-pressed="true">
+        <span>سبز جنگلی و عاجی</span><span class="nova-theme-swatch" data-nova-palette="forest" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="navy" aria-pressed="false">
+        <span>سرمه‌ای و مرواریدی</span><span class="nova-theme-swatch" data-nova-palette="navy" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="burgundy" aria-pressed="false">
+        <span>زرشکی و رز چرک</span><span class="nova-theme-swatch" data-nova-palette="burgundy" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="espresso" aria-pressed="false">
+        <span>اسپرسو و شتری</span><span class="nova-theme-swatch" data-nova-palette="espresso" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
     <a class="nova-brand" href="#top" aria-label="Jam، بازگشت به بالای صفحه">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C8 32 3 19 6 9c10 0 20 8 14 23Z"/><path d="M20 32C13 14 23 3 35 4c2 13-5 24-15 28Z"/></svg>
       <span lang="en" dir="ltr">Jam</span>
@@ -1202,6 +1220,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
 </a>
 
-  <script src="assets/new-menu.js?v=808106293e7f" defer></script>
+  <script src="assets/new-menu.js?v=d723cd184841" defer></script>
 </body>
 </html>
