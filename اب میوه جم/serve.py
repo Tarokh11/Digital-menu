@@ -1,0 +1,40 @@
+import argparse
+from functools import partial
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+PUBLIC_DIR = Path(__file__).resolve().parent / "public"
+ASSETS_DIR = PUBLIC_DIR / "assets"
+
+
+class MenuHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        path = getattr(self, "path", "").partition("?")[0]
+        if path == "/" or path.endswith((".css", ".js")):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def send_head(self):
+        path = urlsplit(self.path).path
+        if path == "/":
+            return super().send_head()
+
+        asset = Path(self.translate_path(self.path)).resolve()
+        if path.startswith("/assets/") and asset.is_relative_to(ASSETS_DIR) and asset.is_file():
+            return super().send_head()
+
+        self.send_error(HTTPStatus.NOT_FOUND)
+        return None
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Serve the standalone Jam Juice menu locally.")
+    parser.add_argument("--port", type=int, default=8005)
+    args = parser.parse_args()
+    handler = partial(MenuHandler, directory=PUBLIC_DIR)
+    with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+        print(f"Jam Juice menu is available at http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()

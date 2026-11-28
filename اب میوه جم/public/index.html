@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
+  <meta name="description" content="منوی آب میوه جم؛ آبمیوه، ویتامینه، اسموتی، شیک، آیس‌پک و بستنی.">
+  <title>منوی آب میوه جم</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/new-menu.css?v=c01a1616ac3d">
+
+<link rel="stylesheet" href="assets/skeleton.css">
+<script src="assets/skeleton.js"></script>
+
+</head>
+<body class="nova-menu" >
+
+<a class="nova-skip" href="#menu-catalog">رفتن به منو</a>
+<div class="nova-shell" id="top">
+  <header class="nova-header">
+    <a class="nova-brand" href="#top" aria-label="Jam، بازگشت به بالای صفحه">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C8 32 3 19 6 9c10 0 20 8 14 23Z"/><path d="M20 32C13 14 23 3 35 4c2 13-5 24-15 28Z"/></svg>
+      <span lang="en" dir="ltr">Jam</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="nova-hero-picker" role="group" aria-labelledby="nova-picker-label" hidden>
+      <span id="nova-picker-label">طرح شروع</span>
+      <div class="nova-hero-options">
+        <button type="button" aria-controls="nova-citrus" aria-pressed="true">مرکبات</button>
+        <button type="button" aria-controls="nova-berry" aria-pressed="false">انار و توت</button>
+        <button type="button" aria-controls="nova-green" aria-pressed="false">بازار سبز</button>
+      </div>
+    </div>
+    <div class="nova-hero-stage">
+      <section class="nova-hero nova-hero--citrus" id="nova-citrus" aria-labelledby="nova-citrus-title">
+        <div class="nova-hero-copy">
+          <h1 id="nova-citrus-title">طعمِ تازه،<br><em>همین‌جاست.</em></h1>
+          <p>از آبمیوهٔ خنک تا بستنی و شیک.</p>
+          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div>
+        <img class="nova-hero-art" src="assets/hero/citrus.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </section>
+      <section class="nova-hero nova-hero--berry" id="nova-berry" aria-labelledby="nova-berry-title" hidden>
+        <img class="nova-hero-art" src="assets/hero/berry.webp" alt="" width="1536" height="1024" loading="lazy">
+        <div class="nova-hero-copy">
+          <h1 id="nova-berry-title">ترش و شیرین،<br><em>خنک و گوارا.</em></h1>
+          <p>از انار و چغندر تا اسموتی‌های میوه‌ای.</p>
+          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div>
+      </section>
+      <section class="nova-hero nova-hero--green" id="nova-green" aria-labelledby="nova-green-title" hidden>
+        <div class="nova-hero-copy">
+          <h1 id="nova-green-title">تازگی در هر جرعه</h1>
+          <p>آبمیوه‌های ترکیبی و طعم‌های تازه برای امتحان کردن.</p>
+          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div>
+        <img class="nova-hero-art" src="assets/hero/green.webp" alt="" width="1536" height="1024" loading="lazy">
+      </section>
+    </div>
+
+    <div class="nova-controls" id="nova-controls">
+      <form class="nova-search" data-skeleton-box role="search" id="nova-search-form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <label class="sr-only" for="nova-search">نام محصول یا دسته‌بندی</label>
+        <input id="nova-search" type="search" placeholder="نام محصول یا دسته‌بندی…" autocomplete="off">
+        <button type="button" id="nova-clear-search" aria-label="پاک کردن جستجو" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </form>
+      <nav class="nova-tabs" aria-label="دسته‌بندی نوشیدنی‌ها">
+        <a href="#menu-catalog" data-skeleton-box data-menu-jump aria-current="location">همه</a>
+        <a href="#collection-1" data-skeleton-box data-menu-jump>ویتامینه</a>
+        <a href="#collection-2" data-skeleton-box data-menu-jump>آبمیوه ترکیبی</a>
+        <a href="#collection-3" data-skeleton-box data-menu-jump>اسموتی</a>
+        <a href="#collection-4" data-skeleton-box data-menu-jump>شیک</a>
+        <a href="#collection-5" data-skeleton-box data-menu-jump>آیس‌پک</a>
+        <a href="#collection-6" data-skeleton-box data-menu-jump>اسکوپ بستنی</a>
+        <a href="#collection-7" data-skeleton-box data-menu-jump>چغندر و ترکیبات</a>
+        <a href="#collection-8" data-skeleton-box data-menu-jump>ویژه</a>
+      </nav>
+      <div class="nova-grid-picker" role="group" aria-label="چیدمان محصولات" hidden>
+        <button type="button" data-columns="1" aria-label="۱ ستون" aria-pressed="false" title="۱ ستون"><span aria-hidden="true"></span></button>
+        <button type="button" data-columns="2" aria-label="۲ ستون" aria-pressed="false" title="۲ ستون"><span aria-hidden="true"></span></button>
+        <button type="button" data-columns="3" aria-label="۳ ستون" aria-pressed="false" title="۳ ستون"><span aria-hidden="true"></span></button>
+        <button type="button" data-columns="4" aria-label="۴ ستون" aria-pressed="false" title="۴ ستون"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div class="nova-catalog" id="menu-catalog">
+      <p class="nova-search-status" id="nova-search-status" role="status" aria-live="polite"></p>
+
+      <section class="nova-collection" id="collection-1" aria-labelledby="collection-1-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-1-title"><span data-skeleton-text>ویتامینه</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="هویج بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۹۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر موز ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر موز خرما ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز خرما</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۷۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر موز پسته ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر انبه بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر انبه بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر موز انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انبه موز خرما ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انبه موز خرما</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۷۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته ساده ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته ساده</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۷۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="معجون میکس ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>معجون میکس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۷۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شاه‌توت بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شاه‌توت بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته توت‌فرنگی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته شاتوت ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته شاتوت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آووکادو موز عسل ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو موز عسل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آووکادو انبه موز ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو انبه موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک آووکادو ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک آووکادو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-2" aria-labelledby="collection-2-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-2-title"><span data-skeleton-text>آبمیوه ترکیبی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="هویج سیب آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج سیب</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۷۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="هویج کرفس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/grapefruit.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج کرفس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۷۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب کرفس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/kiwi.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب کرفس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۸۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب لیموترش آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/lemon-mint.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۱۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب کرفس لیموترش آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب کرفس لیموترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۱۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب پرتقال آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب پرتقال</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب موز آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/grapefruit.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب موز دارچین آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/kiwi.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز دارچین</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب لیمو زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/lemon-mint.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیمو زنجبیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب پرتقال آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب پرتقال آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/grapefruit.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب موز آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/kiwi.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب آناناس زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/lemon-mint.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس زنجبیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب لیموترش زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش زنجبیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال لیمو شیرین آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/green-apple.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال لیمو شیرین</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-3" aria-labelledby="collection-3-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-3-title"><span data-skeleton-text>اسموتی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="سیب انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب موز انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال انبه موز اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال انبه موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آناناس انبه موز (سیب) اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آناناس انبه موز (سیب)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آناناس انبه موز (پرتقال) اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آناناس انبه موز (پرتقال)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب انبه آناناس اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب موز توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال موز توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال موز توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب آناناس توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آووکادو سیب آناناس اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو سیب آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آووکادو سیب انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو سیب انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="پرتقال آناناس توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال آناناس توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انار شاه‌توت اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انار آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار آلبالو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="زرشک آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک آلبالو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="زرشک آلبالو ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک آلبالو ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انار شاه‌توت آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار شاه‌توت آلبالو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انار ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="زرشک ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="انار آلبالو ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار آلبالو ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="میکس میوه‌های قرمز اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>میکس میوه‌های قرمز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="کرفس لیموترش ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/mango.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کرفس لیموترش ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سیب انبه شاه‌توت اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-4" aria-labelledby="collection-4-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-4-title"><span data-skeleton-text>شیک</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="شیک وانیل شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک وانیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک نسکافه شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک کارامل شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک شکلات شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک دارک شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک موز شکلات شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک کیت‌کت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک انبه شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک توت‌فرنگی شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک شاه‌توت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک نوتلا شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک نوتلا</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک بادام‌زمینی شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک بادام‌زمینی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک وانیل پسته شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک کره گردو شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک معجون ترش شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک معجون ترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک بیسکویت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/coffee-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک بیسکویت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-5" aria-labelledby="collection-5-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-5-title"><span data-skeleton-text>آیس‌پک</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="آیس‌پک وانیل آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک وانیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک نسکافه آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک کارامل آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک شکلات آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک موز شکلات آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک دارک آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک کیت‌کت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک انبه آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک توت‌فرنگی آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک شاتوت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک شاتوت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک نوتلا آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک نوتلا</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک بادام‌زمینی آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک بادام‌زمینی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک وانیل پسته آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک کره گردو آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک معجون ترش آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک معجون ترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک بیسکویت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک بیسکویت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-6" aria-labelledby="collection-6-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-6-title"><span data-skeleton-text>اسکوپ بستنی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="انبه اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="وانیل پسته اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="معجون اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>معجون</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شاه‌توت اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="کره گردو اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شکلات اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="موز شکلات اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="توت‌فرنگی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="زعفرانی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زعفرانی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="کیت‌کت اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="کارامل اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="نسکافه اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/chocolate-shake.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="دارک اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/cantaloupe-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="سنتی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سنتی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-7" aria-labelledby="collection-7-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-7-title"><span data-skeleton-text>چغندر و ترکیبات</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="چغندر چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="چغندر سیب چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر سیب</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="چغندر هویج چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر هویج</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="چغندر سیب هویج چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/blackberry-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر سیب هویج</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-8" aria-labelledby="collection-8-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-8-title"><span data-skeleton-text>ویژه</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-nova-card data-search="سیب لیموترش انار (پاکسازی کبد) ویژه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="assets/products/pomegranate-smoothie.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش انار (پاکسازی کبد)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="nova-empty" id="nova-empty" hidden>
+        <h2>محصولی پیدا نشد.</h2>
+        <p>نام دیگری مثل «موز» یا «شکلات» را جستجو کنید.</p>
+        <button type="button" id="nova-show-all">دیدن همهٔ محصولات</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="nova-footer" id="jam-contact" aria-labelledby="jam-footer-title">
+    <div class="nova-footer-main">
+      <div class="nova-footer-intro">
+        <h2 id="jam-footer-title" lang="en" dir="ltr">Jam</h2>
+        <p>آبمیوه، اسموتی، شیک و بستنی</p>
+      </div>
+      <div class="nova-footer-details" aria-describedby="jam-sample-note">
+        <section>
+          <h3>نشانی</h3>
+          <address>تهران، خیابان نمونه، پلاک ۱۲</address>
+        </section>
+        <section>
+          <h3>ساعت کاری</h3>
+          <p>شنبه تا پنجشنبه، ۱۰ تا ۲۲</p>
+          <p>جمعه، ۱۲ تا ۲۲</p>
+        </section>
+        <section>
+          <h3>تماس</h3>
+          <p><bdi dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</bdi></p>
+          <p><bdi dir="ltr">hello@jam.example</bdi></p>
+        </section>
+      </div>
+    </div>
+    <div class="nova-footer-bottom">
+      <p id="jam-sample-note">نشانی، ساعت کاری و اطلاعات تماس نمونه‌اند.</p>
+      <a href="#top">بازگشت به بالا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</div>
+<a class="nova-to-top" href="#top" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
+</a>
+
+  <script src="assets/new-menu.js?v=808106293e7f" defer></script>
+</body>
+</html>

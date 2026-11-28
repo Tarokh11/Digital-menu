@@ -1,0 +1,93 @@
+:root {
+  --skeleton-base: #d6dfd8;
+  --skeleton-highlight: #f0f4ef;
+  --skeleton-image-base: #d6dfd8;
+  --skeleton-image-highlight: #f0f4ef;
+}
+
+.portfolio-body {
+  --skeleton-base: #343e5b;
+  --skeleton-highlight: #586381;
+  --skeleton-image-base: #d9dce7;
+  --skeleton-image-highlight: #f3f4fa;
+}
+
+.nova-menu {
+  --skeleton-base: #d8e0f2;
+  --skeleton-highlight: #f2f5fc;
+  --skeleton-image-base: #eadbcf;
+  --skeleton-image-highlight: #fff0e3;
+}
+
+.nova-hero,
+.juice-menu[data-menu-theme="midnight"] {
+  --skeleton-base: #555f87;
+  --skeleton-highlight: #828eb7;
+}
+
+.tulliana-menu {
+  --skeleton-base: #e5d9bf;
+  --skeleton-highlight: #f6edda;
+  --skeleton-image-base: #e5d9bf;
+  --skeleton-image-highlight: #f6edda;
+}
+
+.tulliana-menu .menu-hero {
+  --skeleton-base: #6f604d;
+  --skeleton-highlight: #a49279;
+}
+
+.is-page-loading [data-skeleton-text] {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: .25em;
+  color: transparent;
+  text-shadow: none;
+}
+
+.is-page-loading body [data-skeleton-box] {
+  color: transparent;
+  text-shadow: none;
+}
+
+.is-page-loading [data-skeleton-box] > *,
+.is-page-loading [data-skeleton-detail] {
+  opacity: 0;
+}
+
+.is-page-loading .intro-title-text {
+  animation: none;
+}
+
+.has-skeleton img[data-skeleton-image]:not([data-skeleton-settled]) {
+  --skeleton-base: var(--skeleton-image-base);
+  --skeleton-highlight: var(--skeleton-image-highlight);
+  color: transparent;
+}
+
+.is-page-loading body :is([data-skeleton-text], [data-skeleton-box]),
+.has-skeleton img[data-skeleton-image]:not([data-skeleton-settled]) {
+  background: linear-gradient(
+    105deg,
+    var(--skeleton-base) 30%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 70%
+  ) 100% center / 240% 100% no-repeat;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+.is-page-loading body [data-skeleton-text] {
+  background-size: 240% .7em;
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position: 0 center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-page-loading body :is([data-skeleton-text], [data-skeleton-box]),
+  .has-skeleton img[data-skeleton-image]:not([data-skeleton-settled]) {
+    background-image: linear-gradient(var(--skeleton-base), var(--skeleton-base));
+    animation: none;
+  }
+}
