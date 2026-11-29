@@ -1,0 +1,24 @@
+.jam-back-top {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--nova-line);
+  border-radius: 50%;
+  color: var(--nova-paper);
+  background: var(--nova-ink);
+  box-shadow: 0 4px 14px #0003;
+  cursor: pointer;
+}
+.jam-back-top[hidden] { display: none; }
+.jam-back-top svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
