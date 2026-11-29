@@ -1,0 +1,74 @@
+.nova-horizontal .nova-collection-heading {
+  flex-direction: row;
+  align-items: center;
+}
+
+.nova-horizontal-controls {
+  display: flex;
+  gap: 6px;
+  direction: rtl;
+}
+
+.nova-horizontal-controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--nova-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nova-ink);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.nova-horizontal-controls button:hover {
+  background: var(--nova-tint);
+}
+
+.nova-horizontal .nova-product-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(160px, 42vw, 220px);
+  grid-template-columns: none;
+  grid-template-rows: 1fr;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nova-muted) transparent;
+  padding: 2px 0 12px;
+}
+
+.nova-horizontal .nova-product {
+  scroll-snap-align: start;
+}
+
+.nova-horizontal .nova-product-image {
+  aspect-ratio: 1;
+  border-radius: 14px;
+}
+
+.nova-horizontal .nova-product-copy {
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.nova-horizontal .nova-product h3,
+.nova-horizontal .nova-product-description {
+  text-align: start;
+}
+
+.nova-horizontal .nova-product-description {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.nova-horizontal .nova-product-price {
+  justify-content: flex-start;
+  padding-top: 6px;
+}
+
+.nova-horizontal .nova-product-grid:focus-visible {
+  outline-offset: 3px;
+}
