@@ -8,7 +8,6 @@ const novaEmpty = document.querySelector("#nova-empty");
 const novaStatus = document.querySelector("#nova-search-status");
 const novaControls = document.querySelector("#nova-controls");
 const novaHeader = document.querySelector(".nova-header");
-const novaTopLink = document.querySelector(".nova-to-top");
 const novaHeroPicker = document.querySelector(".nova-hero-picker");
 const novaHeroStage = document.querySelector(".nova-hero-stage");
 const novaHeroButtons = [...novaHeroPicker.querySelectorAll("button[aria-controls]")];
@@ -60,7 +59,6 @@ const updateNovaControlsPosition = () => {
   const headerHeight = novaHeader.getBoundingClientRect().height;
   novaHeader.toggleAttribute("data-past-hero", novaHeroStage.getBoundingClientRect().bottom <= headerHeight);
   novaControls.toggleAttribute("data-stuck", !novaCompactGrid.matches && novaControls.getBoundingClientRect().top <= headerHeight);
-  novaTopLink.hidden = window.scrollY < headerHeight;
 };
 
 const updateNovaResponsiveControls = () => {
@@ -73,7 +71,6 @@ novaGridPicker.hidden = false;
 novaCompactGrid.addEventListener("change", updateNovaResponsiveControls);
 updateNovaResponsiveControls();
 
-const novaBrand = document.querySelector(".nova-brand");
 const novaThemeToggle = document.querySelector("#nova-theme-toggle");
 const novaThemePanel = document.querySelector("#nova-theme-panel");
 const novaThemeOptions = [...novaThemePanel.querySelectorAll("[data-nova-theme]")];
@@ -156,13 +153,6 @@ if ("IntersectionObserver" in window) {
   novaCatalog.addEventListener("animationend", clearProductReveal);
   novaCatalog.addEventListener("animationcancel", clearProductReveal);
 }
-novaTopLink.addEventListener("click", (event) => {
-  event.preventDefault();
-  novaBrand.focus({ preventScroll: true });
-  history.replaceState(null, "", novaTopLink.hash);
-  window.scrollTo({ top: 0, behavior: novaMotion() });
-});
-
 const setNovaActive = (target) => {
   novaLinks.forEach((link) => {
     if (link.getAttribute("href") === target) link.setAttribute("aria-current", "location");
