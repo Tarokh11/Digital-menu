@@ -8,19 +8,27 @@ from urllib.parse import urlsplit
 
 PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 ASSETS_DIR = PUBLIC_DIR / "assets"
+MENU_PAGES = {"/", "/menu-display/", "/menu-display/index.html", "/menu-copy/", "/menu-copy/index.html", "/menu-descriptions/", "/menu-descriptions/index.html", "/jam-hub/", "/jam-hub/index.html"}
 
 
 class MenuHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         path = getattr(self, "path", "").partition("?")[0]
-        if path == "/" or path.endswith((".css", ".js")):
+        if path in MENU_PAGES or path.endswith((".css", ".js")):
             self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
     def send_head(self):
         path = urlsplit(self.path).path
-        if path == "/":
+        if path in MENU_PAGES:
             return super().send_head()
+
+        if path in {"/menu-display", "/menu-copy", "/menu-descriptions", "/jam-hub"}:
+            self.send_response(HTTPStatus.PERMANENT_REDIRECT)
+            self.send_header("Location", urlsplit(self.path)._replace(scheme="", netloc="", path=path + "/").geturl())
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
 
         asset = Path(self.translate_path(self.path)).resolve()
         if path.startswith("/assets/") and asset.is_relative_to(ASSETS_DIR) and asset.is_file():

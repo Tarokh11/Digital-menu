@@ -14,7 +14,6 @@ const novaHeroStage = document.querySelector(".nova-hero-stage");
 const novaHeroButtons = [...novaHeroPicker.querySelectorAll("button[aria-controls]")];
 const novaHeroPanels = novaHeroButtons.map((button) => document.getElementById(button.getAttribute("aria-controls")));
 
-novaHeroPicker.hidden = false;
 novaHeroButtons.forEach((button, activeIndex) => {
   button.addEventListener("click", () => {
     novaHeroButtons.forEach((option, index) => {
@@ -59,6 +58,7 @@ novaGridButtons.forEach((button) => {
 });
 const updateNovaControlsPosition = () => {
   const headerHeight = novaHeader.getBoundingClientRect().height;
+  novaHeader.toggleAttribute("data-past-hero", novaHeroStage.getBoundingClientRect().bottom <= headerHeight);
   novaControls.toggleAttribute("data-stuck", !novaCompactGrid.matches && novaControls.getBoundingClientRect().top <= headerHeight);
   novaTopLink.hidden = window.scrollY < headerHeight;
 };

@@ -61,11 +61,12 @@
 .nova-shell { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
 .nova-skip { position: fixed; top: 8px; right: 16px; z-index: 50; padding: 12px 20px; border-radius: 12px; background: var(--nova-accent); color: var(--nova-white); transform: translateY(-150%); }
 .nova-skip:focus { transform: translateY(0); }
-.nova-header { position: sticky; top: 0; z-index: 40; display: grid; min-height: var(--nova-header-height); grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; border-bottom: 1px solid var(--nova-line); background: var(--nova-paper); }
+.nova-header { position: sticky; top: 0; z-index: 40; display: grid; min-height: var(--nova-header-height); grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; margin-bottom: calc(-1 * var(--nova-header-height)); background: transparent; }
+.nova-header[data-past-hero] { background: var(--nova-paper); border-bottom: 1px solid var(--nova-line); }
 .nova-brand { grid-area: 1 / 2; display: inline-flex; min-height: 48px; align-items: center; gap: 6px; color: var(--nova-ink); text-decoration: none; }
 .nova-brand svg { width: 32px; height: 32px; fill: currentColor; stroke: none; }
 .nova-brand span { font-size: 2rem; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
-.nova-theme-toggle { grid-area: 1 / 1; justify-self: end; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--nova-ink); cursor: pointer; }
+.nova-theme-toggle { grid-area: 1 / 1; justify-self: start; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--nova-ink); cursor: pointer; }
 .nova-theme-toggle:hover, .nova-theme-toggle[aria-expanded="true"] { background: var(--nova-tint); color: var(--nova-accent); }
 .nova-theme-panel { position: absolute; inset-block-start: calc(100% - 4px); inset-inline: 0; width: min(100%, 288px); margin-inline: auto; padding: 12px; border: 1px solid var(--nova-line); border-radius: 10px; background: var(--nova-paper); box-shadow: 0 12px 32px #2118122e; }
 .nova-theme-panel h2 { margin: 0 8px 6px; color: var(--nova-muted); font-size: .8125rem; font-weight: 700; }
@@ -85,44 +86,44 @@
 .nova-hero-options button:hover { background: var(--nova-hover); }
 .nova-hero-options button[aria-pressed="true"] { background: var(--nova-tint); color: var(--nova-accent); }
 .nova-hero-stage { --nova-hero-height: clamp(410px, 40vw, 505px); }
-.nova-hero { display: grid; height: var(--nova-hero-height); overflow: hidden; isolation: isolate; border-radius: 8px; }
-.nova-hero-copy { position: relative; z-index: 1; min-width: 0; align-self: center; }
-.nova-hero h1 { margin: 0; font-size: clamp(2.5rem, 6.2vw, 5.7rem); font-weight: 900; line-height: 1.12; }
-.nova-hero h1 em { color: var(--hero-emphasis); font-style: normal; }
-.nova-hero-copy > p { margin: 20px 0 25px; font-size: clamp(.9rem, 1.55vw, 1.13rem); line-height: 1.8; }
-.nova-hero-cta { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px; padding: 9px 18px; border-radius: 5px; background: var(--hero-button); color: var(--hero-button-text); font-size: .9rem; font-weight: 750; text-decoration: none; }
-.nova-hero-cta:hover { box-shadow: inset 0 0 0 2px currentColor; }
-.nova-hero .nova-hero-cta:focus-visible { outline-color: currentColor; outline-offset: -4px; }
-.nova-hero-art { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
-
-.nova-hero--citrus { --hero-emphasis: #a8341b; --hero-button: #332516; --hero-button-text: #fff8eb; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: minmax(0, 1fr); background: #f4e8d2; color: #332516; }
-.nova-hero--citrus .nova-hero-copy { padding: 32px clamp(28px, 6vw, 86px); }
+.nova-hero { height: var(--nova-hero-height); overflow: hidden; border-radius: 8px; background: var(--nova-tint); }
+.nova-hero > picture { display: block; height: 100%; }
+.nova-hero-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nova-hero--citrus { position: relative; }
 .nova-hero--citrus .nova-hero-art { object-position: 48% center; }
-
-.nova-hero--berry { --hero-shade: #260817; --hero-emphasis: #ffb9c5; --hero-button: #ffe8ed; --hero-button-text: #3e1026; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: var(--hero-shade); color: #fff7f3; }
-.nova-hero--berry > * { grid-area: 1 / 1; }
-.nova-hero--berry::after { grid-area: 1 / 1; z-index: 0; background: linear-gradient(270deg, var(--hero-shade) 17%, color-mix(in srgb, var(--hero-shade) 77%, transparent) 40%, transparent 68%); content: ""; }
+.nova-hero-cta {
+  position: absolute;
+  inset-block-end: 16px;
+  inset-inline: 0;
+  width: max-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  display: grid;
+  place-items: center;
+  color: #fffaf1;
+  font-size: .875rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-shadow: 0 1px 4px #0009;
+}
+.nova-hero-cta:hover { text-decoration-thickness: 2px; }
+.nova-hero .nova-hero-cta:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .nova-hero--berry .nova-hero-art { object-position: 30% 51%; }
-.nova-hero--berry .nova-hero-copy { justify-self: start; padding: 32px clamp(32px, 6vw, 86px); }
-
-.nova-hero--green { --hero-button: #234033; --hero-button-text: #f5f8e9; grid-template-rows: auto minmax(0, 1fr); background: #deead0; color: #1e3d2e; text-align: center; }
-.nova-hero--green .nova-hero-copy { padding: 34px 18px 25px; }
-.nova-hero--green h1 { font-size: clamp(2rem, 5.7vw, 5rem); }
-.nova-hero--green .nova-hero-copy > p { margin: 10px 0 18px; }
 .nova-hero--green .nova-hero-art { object-position: 50% 53%; }
-.nova-menu[data-theme]:not([data-theme="forest"]) :is(.nova-hero--citrus, .nova-hero--green) { --hero-emphasis: var(--nova-accent); --hero-button: var(--nova-deep); --hero-button-text: var(--nova-white); background: var(--nova-tint); color: var(--nova-ink); }
-.nova-menu[data-theme]:not([data-theme="forest"]) .nova-hero--berry { --hero-shade: var(--nova-deep); --hero-emphasis: var(--nova-trim); --hero-button: var(--nova-paper); --hero-button-text: var(--nova-ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .nova-hero-options button { transition: background-color .18s ease; }
-  .nova-hero-stage[data-switched] .nova-hero:not([hidden]) .nova-hero-copy { animation: nova-hero-enter .28s ease-out both; }
+  .nova-hero-stage[data-switched] .nova-hero:not([hidden]) .nova-hero-art { animation: nova-hero-enter .28s ease-out both; }
   .nova-theme-panel:not([hidden]) { animation: nova-theme-enter .16s ease-out; }
   .nova-product[data-revealing]:not(:focus-within) {
     animation: nova-product-enter .46s cubic-bezier(.22, 1, .36, 1) var(--nova-reveal-delay, 0ms) backwards;
   }
 }
 @keyframes nova-hero-enter {
-  from { transform: translateY(7px); opacity: .55; }
+  from { opacity: .55; }
   to { transform: translateY(0); opacity: 1; }
 }
 @keyframes nova-theme-enter {
@@ -223,16 +224,10 @@
   .nova-hero-picker > span, .nova-hero-options button { font-size: .78rem; }
   .nova-hero-options button { padding-inline: 8px; }
   .nova-hero-stage { --nova-hero-height: 462px; }
-  .nova-hero h1 { font-size: clamp(2.4rem, 8.8vw, 3.7rem); }
-  .nova-hero-copy > p { margin: 12px 0 16px; }
-  .nova-hero--citrus { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .nova-hero--citrus .nova-hero-copy { padding: 24px 24px 21px; }
-  .nova-hero--citrus .nova-hero-art { object-position: center 52%; }
-  .nova-hero--berry .nova-hero-copy { align-self: start; padding: 25px 24px; }
-  .nova-hero--berry::after { background: linear-gradient(180deg, var(--hero-shade) 0%, color-mix(in srgb, var(--hero-shade) 92%, transparent) 26%, color-mix(in srgb, var(--hero-shade) 36%, transparent) 56%, transparent 77%); }
+  .nova-hero--citrus { margin-inline: -16px; border-radius: 0; }
+  .nova-hero--citrus .nova-hero-art { object-position: center bottom; }
+  .nova-hero-cta { color: #203c2d; text-shadow: 0 1px 4px #fffaf1; }
   .nova-hero--berry .nova-hero-art { object-position: 13% center; }
-  .nova-hero--green .nova-hero-copy { padding-block: 32px 20px; }
-  .nova-hero--green h1 { font-size: clamp(2rem, 8vw, 3.1rem); }
   .nova-controls { grid-template-columns: minmax(0, 1fr); grid-template-areas: "search" "categories"; gap: 8px; margin-top: 16px; padding: 12px 0 4px; }
   .nova-grid-picker + .nova-search { margin-top: 12px; }
   .nova-search + .nova-controls { grid-template-areas: "categories"; margin-top: 0; }
@@ -262,6 +257,7 @@
 }
 @media (max-width: 380px) {
   .nova-shell { width: calc(100% - 28px); }
+  .nova-hero--citrus { margin-inline: -14px; }
   .nova-hero-options { gap: 1px; }
   .nova-hero-options button { padding-inline: 6px; }
   .nova-product-grid { column-gap: 14px; }

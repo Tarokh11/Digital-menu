@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#fbf8f1">
   <meta name="description" content="منوی آب میوه جم؛ آبمیوه، ویتامینه، اسموتی، شیک، آیس‌پک و بستنی.">
   <title>منوی آب میوه جم</title>
+  <link rel="icon" href="assets/hero/citrus.webp" type="image/webp">
   <link rel="stylesheet" href="assets/base.css">
-  <link rel="stylesheet" href="assets/new-menu.css?v=9594c3a3506f">
+  <link rel="stylesheet" href="assets/new-menu.css?v=minimal-menu-link">
 
 <link rel="stylesheet" href="assets/skeleton.css">
 <script src="assets/skeleton.js"></script>
@@ -18,6 +19,8 @@
 
 <a class="nova-skip" href="#menu-catalog">رفتن به منو</a>
 <div class="nova-shell" id="top">
+
+
   <header class="nova-header">
     <button class="nova-theme-toggle" id="nova-theme-toggle" type="button" aria-label="تم رنگی" aria-expanded="false" aria-controls="nova-theme-panel" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -44,6 +47,7 @@
   </header>
 
   <main>
+    <h1 class="sr-only">منوی آب میوه جم</h1>
     <div class="nova-hero-picker" role="group" aria-labelledby="nova-picker-label" hidden>
       <span id="nova-picker-label">طرح شروع</span>
       <div class="nova-hero-options">
@@ -53,30 +57,20 @@
       </div>
     </div>
     <div class="nova-hero-stage">
-      <section class="nova-hero nova-hero--citrus" id="nova-citrus" aria-labelledby="nova-citrus-title">
-        <div class="nova-hero-copy">
-          <h1 id="nova-citrus-title">طعمِ تازه،<br><em>همین‌جاست.</em></h1>
-          <p>از آبمیوهٔ خنک تا بستنی و شیک.</p>
-          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
-        </div>
-        <img class="nova-hero-art" src="assets/hero/citrus.webp" alt="" width="1536" height="1024" fetchpriority="high">
-      </section>
-      <section class="nova-hero nova-hero--berry" id="nova-berry" aria-labelledby="nova-berry-title" hidden>
+
+      <div class="nova-hero nova-hero--citrus" id="nova-citrus">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/hero/sunlit-refreshments.webp" width="941" height="1672">
+          <img class="nova-hero-art" src="assets/hero/citrus.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+        <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو</a>
+      </div>
+      <div class="nova-hero nova-hero--berry" id="nova-berry" hidden>
         <img class="nova-hero-art" src="assets/hero/berry.webp" alt="" width="1536" height="1024" loading="lazy">
-        <div class="nova-hero-copy">
-          <h1 id="nova-berry-title">ترش و شیرین،<br><em>خنک و گوارا.</em></h1>
-          <p>از انار و چغندر تا اسموتی‌های میوه‌ای.</p>
-          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
-        </div>
-      </section>
-      <section class="nova-hero nova-hero--green" id="nova-green" aria-labelledby="nova-green-title" hidden>
-        <div class="nova-hero-copy">
-          <h1 id="nova-green-title">تازگی در هر جرعه</h1>
-          <p>آبمیوه‌های ترکیبی و طعم‌های تازه برای امتحان کردن.</p>
-          <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
-        </div>
+      </div>
+      <div class="nova-hero nova-hero--green" id="nova-green" hidden>
         <img class="nova-hero-art" src="assets/hero/green.webp" alt="" width="1536" height="1024" loading="lazy">
-      </section>
+      </div>
     </div>
 
     <div class="nova-grid-picker" role="group" aria-label="چیدمان محصولات" hidden>
@@ -1193,26 +1187,8 @@
         <h2 id="jam-footer-title" lang="en" dir="ltr">Jam</h2>
         <p>آبمیوه، اسموتی، شیک و بستنی</p>
       </div>
-      <div class="nova-footer-details" aria-describedby="jam-sample-note">
-        <section>
-          <h3>نشانی</h3>
-          <address>تهران، خیابان نمونه، پلاک ۱۲</address>
-        </section>
-        <section>
-          <h3>ساعت کاری</h3>
-          <p>شنبه تا پنجشنبه، ۱۰ تا ۲۲</p>
-          <p>جمعه، ۱۲ تا ۲۲</p>
-        </section>
-        <section>
-          <h3>تماس</h3>
-          <p><bdi dir="ltr">۰۲۱ ۰۰۰۰ ۰۰۰۰</bdi></p>
-          <p><bdi dir="ltr">hello@jam.example</bdi></p>
-        </section>
-      </div>
     </div>
     <div class="nova-footer-bottom">
-      <p id="jam-sample-note">نشانی، ساعت کاری و اطلاعات تماس نمونه‌اند.</p>
-      <a href="#top">بازگشت به بالا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
     </div>
   </footer>
 </div>
@@ -1220,6 +1196,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
 </a>
 
-  <script src="assets/new-menu.js?v=207ee94e5e6f" defer></script>
+  <script src="assets/new-menu.js?v=sticky-header-after-hero" defer></script>
 </body>
 </html>

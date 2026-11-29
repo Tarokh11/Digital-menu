@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>سازندهٔ نمایش منو | آب میوه جم</title>
+  <link rel="icon" href="../assets/hero/citrus.webp" type="image/webp">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/menu-display.css">
+  <script src="../assets/menu-display.js" defer></script>
+</head>
+<body class="jam-display">
+  <header class="display-header">
+    <a class="display-brand" href="../" aria-label="آب میوه جم، صفحهٔ اصلی" lang="en" dir="ltr">Jam<span>.</span></a>
+    <a href="../">بازگشت به منوی جم <span aria-hidden="true">↖</span></a>
+  </header>
+  <main class="display-main">
+    <section class="display-banner" aria-labelledby="display-title">
+      <div>
+        <h1 id="display-title">سازندهٔ نمایش منو</h1>
+        <p id="display-intro">چیدمان و جزئیات منوی جم را تنظیم کنید و نتیجه را همان لحظه ببینید. <a class="display-mobile-jump" href="#preview-title">رفتن به پیش‌نمایش</a></p>
+      </div>
+    </section>
+    <div class="display-workspace">
+      <form id="display-settings" class="display-settings" hidden>
+        <fieldset>
+          <legend>چیدمان منو</legend>
+          <label for="layout">نوع چیدمان</label>
+          <select name="layout" id="layout">
+            <option value="list">لیست عمودی</option>
+            <option value="scroll">اسکرول افقی</option>
+            <option value="grid" selected>گرید کارت‌ها</option>
+            <option value="accordion">آکاردئونی</option>
+            <option value="tabs">دسته‌بندی تب‌دار</option>
+          </select>
+          <fieldset class="display-columns">
+            <legend>تعداد ستون</legend>
+            <div>
+              <label><input type="radio" name="columns" value="1"><span>۱ ستون</span></label>
+              <label><input type="radio" name="columns" value="2" checked><span>۲ ستون</span></label>
+              <label><input type="radio" name="columns" value="3"><span>۳ ستون</span></label>
+            </div>
+          </fieldset>
+        </fieldset>
+        <fieldset>
+          <legend>جزئیات و انتخاب محصول</legend>
+          <label for="description">نمایش توضیحات</label>
+          <select name="description" id="description">
+            <option value="hidden" selected>بدون توضیحات</option>
+            <option value="always">همیشه نمایان</option>
+            <option value="click">با کلیک</option>
+            <option value="detail">در صفحهٔ محصول</option>
+          </select>
+          <label for="action">رفتار انتخاب محصول</label>
+          <select name="action" id="action">
+            <option value="modal" selected>باز شدن پنجره</option>
+            <option value="page">باز شدن صفحهٔ محصول</option>
+            <option value="inline">باز شدن در همان لیست</option>
+            <option value="none">بدون واکنش</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>ظاهر کارت‌ها</legend>
+          <label class="display-check"><input type="checkbox" name="images" checked> نمایش عکس</label>
+          <label class="display-check"><input type="checkbox" name="prices" checked> نمایش قیمت</label>
+          <label for="density">اندازه و فاصلهٔ کارت‌ها</label>
+          <select name="density" id="density">
+            <option value="compact">فشرده</option>
+            <option value="regular" selected>معمولی</option>
+            <option value="roomy">جای‌دار</option>
+          </select>
+          <label for="style">سبک کارت</label>
+          <select name="style" id="style">
+            <option value="simple">ساده</option>
+            <option value="visual" selected>تصویری</option>
+          </select>
+        </fieldset>
+        <button class="display-primary" type="submit">ذخیرهٔ نمایش منو</button>
+        <p class="display-status" id="display-status" role="status"></p>
+        <div class="display-share" id="display-share" hidden>
+          <a id="display-saved-link">باز کردن منوی ذخیره‌شده</a>
+          <label for="display-url">لینک اشتراک‌گذاری</label>
+          <input id="display-url" readonly dir="ltr">
+          <button type="button" id="display-copy">کپی لینک</button>
+        </div>
+      </form>
+      <section class="display-preview" aria-labelledby="preview-title">
+        <div class="display-preview-header">
+          <h2 id="preview-title" tabindex="-1">پیش‌نمایش زنده</h2>
+          <span id="preview-count"></span>
+        </div>
+        <div id="display-menu" class="display-menu" aria-busy="true">
+          <p role="status">در حال دریافت منوی جم…</p>
+        </div>
+        <noscript><p>برای استفاده از سازندهٔ منو، جاوااسکریپت را فعال کنید.</p></noscript>
+      </section>
+    </div>
+  </main>
+  <dialog id="display-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="display-close" aria-label="بستن پنجره" autofocus>×</button></form>
+    <div id="dialog-product"></div>
+  </dialog>
+</body>
+</html>
