@@ -30,7 +30,7 @@ const novaMotion = () => novaReducedMotion.matches ? "auto" : "smooth";
 
 const novaCatalog = document.querySelector("#menu-catalog");
 const novaGridPicker = document.querySelector(".nova-grid-picker");
-const novaGridButtons = [...novaGridPicker.querySelectorAll("button[data-columns]")];
+const novaGridButtons = [...(novaGridPicker?.querySelectorAll("button[data-columns]") ?? [])];
 const novaCompactGrid = window.matchMedia("(max-width: 700px)");
 const updateNovaGridButtons = () => {
   const columns = novaCatalog.dataset.columns ?? (novaCompactGrid.matches ? "2" : "4");
@@ -67,7 +67,7 @@ const updateNovaResponsiveControls = () => {
   updateNovaGridButtons();
   updateNovaControlsPosition();
 };
-novaGridPicker.hidden = false;
+if (novaGridPicker) novaGridPicker.hidden = false;
 novaCompactGrid.addEventListener("change", updateNovaResponsiveControls);
 updateNovaResponsiveControls();
 
