@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 ASSETS_DIR = PUBLIC_DIR / "assets"
-MENU_PAGES = {"/", "/menu-display/", "/menu-display/index.html", "/menu-copy/", "/menu-copy/index.html", "/menu-descriptions/", "/menu-descriptions/index.html", "/jam-hub/", "/jam-hub/index.html", "/menu-horizontal/", "/menu-horizontal/index.html"}
+MENU_PAGES = {"/", "/menu-display/", "/menu-display/index.html", "/menu-copy/", "/menu-copy/index.html", "/menu-descriptions/", "/menu-descriptions/index.html", "/jam-hub/", "/jam-hub/index.html", "/menu-horizontal/", "/menu-horizontal/index.html", "/menu-popup/", "/menu-popup/index.html"}
 
 
 class MenuHandler(SimpleHTTPRequestHandler):
@@ -23,7 +23,7 @@ class MenuHandler(SimpleHTTPRequestHandler):
         if path in MENU_PAGES:
             return super().send_head()
 
-        if path in {"/menu-display", "/menu-copy", "/menu-descriptions", "/jam-hub", "/menu-horizontal"}:
+        if path in {"/menu-display", "/menu-copy", "/menu-descriptions", "/jam-hub", "/menu-horizontal", "/menu-popup"}:
             self.send_response(HTTPStatus.PERMANENT_REDIRECT)
             self.send_header("Location", urlsplit(self.path)._replace(scheme="", netloc="", path=path + "/").geturl())
             self.send_header("Content-Length", "0")

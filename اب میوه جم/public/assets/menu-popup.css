@@ -1,0 +1,123 @@
+.nova-product {
+  position: relative;
+}
+
+.jam-product-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nova-menu .jam-product-trigger:focus-visible {
+  outline-offset: 3px;
+}
+
+.nova-product:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.jam-product-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  height: max-content;
+  min-height: 460px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 16px;
+  background: var(--nova-paper);
+  color: var(--nova-ink);
+  box-shadow: 0 20px 80px #0005;
+}
+
+.jam-product-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.jam-product-dialog::backdrop {
+  background: rgb(16 29 20 / .68);
+}
+
+.jam-dialog-close {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--nova-line);
+  border-radius: 50%;
+  background: var(--nova-paper);
+  color: var(--nova-ink);
+  font: inherit;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.jam-dialog-image {
+  display: block;
+  flex: none;
+  width: 100%;
+  max-height: min(360px, 48dvh);
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+  background: var(--nova-tint);
+}
+
+.jam-dialog-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.jam-dialog-category {
+  margin: 0 0 4px;
+  color: var(--nova-muted);
+  font-size: .8125rem;
+}
+
+.jam-dialog-content h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.jam-dialog-description {
+  margin: 0;
+  color: var(--nova-muted);
+  line-height: 1.9;
+}
+
+.jam-dialog-price {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--nova-line);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .jam-product-dialog {
+    width: min(420px, calc(100vw - 48px));
+    min-height: min(525px, calc((100vw - 48px) * 1.25), 76dvh);
+  }
+
+  .jam-dialog-image {
+    max-height: 32dvh;
+  }
+}
