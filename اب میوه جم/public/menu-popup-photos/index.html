@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/base.css">
   <link rel="stylesheet" href="../assets/new-menu.css?v=minimal-menu-link">
   <link rel="stylesheet" href="../assets/menu-popup.css?v=13">
+  <link rel="stylesheet" href="../assets/menu-popup-photos.css?v=4">
 
 <link rel="stylesheet" href="../assets/skeleton.css">
 <script src="../assets/skeleton.js"></script>
@@ -1210,10 +1211,17 @@
       <h2 id="jam-product-title"></h2>
     </div>
     <p class="jam-dialog-description" id="jam-product-description"></p>
-    <p class="jam-dialog-price" id="jam-product-price"></p>
+    <div class="jam-dialog-price" id="jam-product-price">
+      <span id="jam-popup-price-value"></span>
+      <details class="jam-popup-volumes" id="jam-popup-volumes" hidden>
+        <summary>انتخاب اندازه</summary>
+        <ul></ul>
+      </details>
+    </div>
   </div>
 </dialog>
-<script src="../assets/menu-popup.js?v=1" defer></script>
+<script src="../assets/menu-popup-volumes-data.js?v=1" defer></script>
+<script src="../assets/menu-popup-photos.js?v=3" defer></script>
 <script src="../assets/new-menu.js?v=footer-details" defer></script>
 </body>
 </html>

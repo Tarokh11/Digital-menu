@@ -1,0 +1,71 @@
+.jam-dialog-image {
+  height: min(320px, 38vh);
+  height: min(320px, 38dvh);
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  background: #f0eee8;
+}
+
+.nova-product-price .jam-popup-size-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--nova-muted);
+  font-size: .72rem;
+  line-height: 1.5;
+}
+.nova-product-price .jam-popup-size-indicator::before {
+  content: "";
+  width: .32rem;
+  height: .32rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+@media (max-width: 600px) {
+  .jam-dialog-image {
+    height: min(260px, 32vh);
+    height: min(260px, 32dvh);
+    max-height: none;
+  }
+}
+
+.jam-popup-volumes { margin-top: .5rem; }
+.jam-popup-volumes summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--nova-muted);
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.jam-popup-volumes summary::-webkit-details-marker { display: none; }
+.jam-popup-volumes summary::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  margin-inline-end: .25rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.jam-popup-volumes[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.jam-popup-volumes ul { list-style: none; margin: 0; padding: 0; }
+.jam-popup-volumes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  border-top: 1px solid var(--nova-line);
+  font-size: .9rem;
+}
+.jam-product-dialog:has(.jam-popup-volumes[open]) {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}

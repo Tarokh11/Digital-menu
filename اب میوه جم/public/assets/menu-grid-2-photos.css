@@ -1,0 +1,4 @@
+.nova-catalog[data-columns="2"] .nova-product-image {
+  width: min(80%, 320px);
+  margin-inline: auto;
+}
