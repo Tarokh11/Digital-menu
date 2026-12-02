@@ -11,6 +11,8 @@ body { background: var(--hub-paper); color: var(--hub-ink); }
 .hub-intro p:last-child { margin: 16px 0 0; line-height: 1.9; }
 .hub-intro img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
 .hub-designs { padding-block: 52px 80px; }
+.hub-designs.hub-designs--photos { padding-block-end: 32px; border-bottom: 1px solid var(--hub-line); }
+.hub-designs--photos .hub-design:last-child { border-bottom: 0; }
 .hub-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 18px; }
 .hub-heading h2 { font-size: 1.55rem; margin: 0; }
 .hub-heading p { font-size: .875rem; color: #667969; margin: 0; }

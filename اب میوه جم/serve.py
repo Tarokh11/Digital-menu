@@ -11,6 +11,8 @@ ASSETS_DIR = PUBLIC_DIR / "assets"
 MENU_PAGES = {"/", "/menu-display/", "/menu-display/index.html", "/menu-copy/", "/menu-copy/index.html", "/menu-descriptions/", "/menu-descriptions/index.html", "/jam-hub/", "/jam-hub/index.html", "/menu-horizontal/", "/menu-horizontal/index.html", "/menu-popup/", "/menu-popup/index.html"}
 MENU_PAGES.update(f"/menu-grid-{n}/{suffix}" for n in range(1, 5) for suffix in ("", "index.html"))
 MENU_PAGES.update(f"/menu-descriptions-{n}/{suffix}" for n in (1, 2) for suffix in ("", "index.html"))
+MENU_PAGES.update({"/menu-grid-2-photos/", "/menu-grid-2-photos/index.html"})
+MENU_PAGES.update({"/menu-popup-photos/", "/menu-popup-photos/index.html"})
 
 
 class MenuHandler(SimpleHTTPRequestHandler):
@@ -22,10 +24,17 @@ class MenuHandler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         path = urlsplit(self.path).path
+        if path in {"/standalone/order-photos/", "/standalone/order-photos-grid/", "/standalone/orders-photos/"}:
+            self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
+            self.send_header("Location", "http://127.0.0.1:8007" + path.removeprefix("/standalone"))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+
         if path in MENU_PAGES:
             return super().send_head()
 
-        if path in {f"/menu-descriptions-{n}" for n in (1, 2)} or path in {f"/menu-grid-{n}" for n in range(1, 5)} or path in {"/menu-display", "/menu-copy", "/menu-descriptions", "/jam-hub", "/menu-horizontal", "/menu-popup"}:
+        if path + "/" in MENU_PAGES:
             self.send_response(HTTPStatus.PERMANENT_REDIRECT)
             self.send_header("Location", urlsplit(self.path)._replace(scheme="", netloc="", path=path + "/").geturl())
             self.send_header("Content-Length", "0")
