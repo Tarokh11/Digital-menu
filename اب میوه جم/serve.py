@@ -14,7 +14,16 @@ MENU_PAGES.update(f"/menu-descriptions-{n}/{suffix}" for n in (1, 2) for suffix 
 MENU_PAGES.update({"/menu-grid-2-photos/", "/menu-grid-2-photos/index.html"})
 MENU_PAGES.update({"/menu-popup-photos/", "/menu-popup-photos/index.html"})
 
+MENU_ALIASES = {
+    "/classic/": "/",
+    "/studio/": "/menu-copy/",
+    "/details/": "/menu-descriptions/",
+    "/horizontal/": "/menu-horizontal/",
+    "/popup/": "/menu-popup/",
+}
 STANDALONE_ORDER_PAGES = {
+    "/standalone/order/",
+    "/standalone/orders/",
     "/standalone/order-photos/",
     "/standalone/order-photos-grid/",
     "/standalone/orders-photos/",
@@ -39,6 +48,15 @@ class MenuHandler(SimpleHTTPRequestHandler):
         if path in STANDALONE_ORDER_PAGES:
             self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
             self.send_header("Location", "http://127.0.0.1:8007" + path.removeprefix("/standalone"))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+
+        if path in MENU_ALIASES:
+            self.send_response(HTTPStatus.TEMPORARY_REDIRECT)
+            self.send_header("Location", urlsplit(self.path)._replace(
+                scheme="", netloc="", path=MENU_ALIASES[path]
+            ).geturl())
             self.send_header("Content-Length", "0")
             self.end_headers()
             return None
