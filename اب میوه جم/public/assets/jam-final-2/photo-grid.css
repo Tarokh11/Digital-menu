@@ -114,3 +114,23 @@
   inset-block: auto calc(100% + 1px);
   transform: rotate(225deg);
 }
+
+.nova-catalog .jam-order-volume-toggle {
+  white-space: nowrap;
+}
+
+.jam-preview-card-actions:has(> .jam-order-volume-toggle) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.jam-preview-card-actions:has(> .jam-order-volume-toggle) > .jam-grid-description {
+  order: 0;
+  width: auto;
+}
+
+.nova-menu .nova-catalog[data-columns="3"] .jam-preview-card-actions:has(> .jam-order-volume-toggle) > .jam-order-volume-toggle {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
