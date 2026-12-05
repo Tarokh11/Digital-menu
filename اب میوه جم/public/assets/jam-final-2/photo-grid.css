@@ -1,0 +1,60 @@
+.nova-catalog[data-columns="2"] { max-width: 860px; margin-inline: auto; }
+.nova-catalog[data-columns="2"] .nova-product-grid {
+  gap: clamp(20px, 5vw, 36px) clamp(12px, 4vw, 26px);
+  align-items: start;
+}
+.nova-catalog[data-columns="2"] .nova-product {
+  min-width: 0;
+  padding-block-end: .5rem;
+  border-bottom: 1px solid var(--nova-line);
+}
+.nova-catalog[data-columns="2"] .nova-product-image { aspect-ratio: 1; border-radius: 12px; }
+.nova-catalog[data-columns="2"] .nova-product-copy { gap: .15rem; padding-block-start: .55rem; }
+.nova-catalog[data-columns="2"] .nova-product h3 {
+  font-size: clamp(.88rem, 3.75vw, 1.08rem);
+  line-height: 1.45;
+  text-align: start;
+}
+.nova-catalog[data-columns="2"] .nova-product-price {
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 .25rem;
+  padding-top: 0;
+}
+.nova-catalog[data-columns="2"] .nova-product-price strong { font-size: .95rem; }
+.nova-catalog:is([data-columns="2"], [data-columns="3"]) .nova-product-copy > .nova-product-price {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+.nova-catalog[data-columns="2"] .nova-product-copy > :is(h3, .jam-grid-description[hidden]) + .nova-product-price > :is(.jam-order-add, .jam-order-volume-toggle) {
+  padding-block: 0;
+}
+.nova-catalog[data-columns="2"] .jam-order-volume-toggle,
+.nova-catalog[data-columns="2"] .jam-order-add {
+  flex: 0 0 100%;
+  margin-inline-start: 0;
+  text-align: start;
+  justify-content: flex-start;
+}
+.jam-grid-description {
+  order: 1;
+  width: 100%;
+  font-size: .78rem;
+  color: var(--nova-muted);
+}
+.jam-grid-description summary {
+  width: fit-content;
+  min-height: 36px;
+  padding-block: .4rem;
+  cursor: pointer;
+}
+.jam-grid-description .nova-product-description {
+  margin: 0 0 .35rem;
+  font-size: .81rem;
+  line-height: 1.55;
+  text-align: start;
+}
+.jam-grid-size-list { margin-block-start: .7rem; }
+#jam-grid-sizes-title { font-size: 1.2rem; }

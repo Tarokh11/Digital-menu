@@ -1,0 +1,151 @@
+.jam-order-primary, .jam-order-control {
+  font: inherit;
+  font-weight: 650;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border-radius: .55rem;
+  cursor: pointer;
+}
+.jam-order-primary {
+  background: #184a32;
+  color: #fffaf1;
+  border: 1px solid #184a32;
+}
+.jam-order-control {
+  background: #fffaf1;
+  color: #184a32;
+  border: 1px solid #aebca8;
+}
+.jam-order-primary:disabled, .jam-order-control:disabled { opacity: .55; cursor: default; }
+.jam-order-add { margin-inline-start: auto; }
+.jam-order-dock {
+  position: fixed;
+  inset-inline-start: max(16px, calc((100% - 720px) / 2));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 41;
+  box-shadow: 0 4px 18px #18382b30;
+  border-radius: .55rem;
+}
+.jam-order-dock span { padding-inline-start: .45rem; }
+
+@property --jam-cart-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.jam-order-dock .jam-order-primary {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#184a32, #184a32) padding-box,
+    conic-gradient(from var(--jam-cart-ring-angle, 0deg),
+      #82b286 0deg, #82b286 225deg, #e8a34f 284deg,
+      #fff0ae 325deg, #82b286 360deg) border-box;
+}
+.jam-order-dock:not([hidden]) .jam-order-primary {
+  animation: jam-cart-ring 3.2s linear infinite;
+}
+@keyframes jam-cart-ring {
+  to { --jam-cart-ring-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jam-order-dock:not([hidden]) .jam-order-primary { animation: none; }
+}
+.jam-order-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: 87dvh;
+  overflow: auto;
+  padding: 1.1rem;
+  border: 1px solid #aebca8;
+  border-radius: .8rem;
+  background: #fffaf1;
+  color: #1d3628;
+}
+.jam-order-dialog::backdrop { background: #15291db0; }
+.jam-order-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.jam-order-dialog h2, .jam-inbox h1, .jam-inbox h2 { margin: 0; }
+.jam-order-dialog form { display: grid; gap: .6rem; }
+.jam-order-dialog form[hidden] { display: none; }
+.jam-order-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: .25rem; }
+.jam-order-actions button { flex: 1 1 auto; }
+
+.jam-order-dialog input {
+  font: inherit;
+  background: white;
+  color: #1d3628;
+  border: 1px solid #aebca8;
+  padding: .55rem;
+  border-radius: .4rem;
+  min-height: 44px;
+}
+.jam-order-items { margin: .75rem 0 0; padding: 0; list-style: none; }
+.jam-order-items > li { padding: .65rem 0; border-top: 1px solid #d5dacd; }
+.jam-order-items small { display: block; }
+.jam-order-stepper { display: flex; align-items: center; gap: .45rem; }
+.jam-order-stepper button { width: 44px; padding: 0; }
+#jam-order-status:empty, #jam-orders-status:empty { display: none; }
+
+.jam-inbox { background: #f5f3e9; color: #1d3628; }
+.jam-inbox-wrap { width: min(940px, calc(100% - 32px)); margin-inline: auto; }
+.jam-inbox-header { background: #193e2a; color: #fffaf1; }
+.jam-inbox-header .jam-inbox-wrap { min-height: 126px; padding-block: 20px; }
+.jam-inbox-brand { display: block; color: #c4dda6; font-size: .9rem; font-weight: 850; }
+.jam-inbox h1 { font-size: clamp(1.5rem, 5vw, 2rem); }
+.jam-inbox main { padding-block: 1.15rem 2rem; }
+.jam-inbox-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.jam-inbox-filters button {
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid #bec7b7;
+  border-radius: .55rem;
+  background: #fffdf6;
+  color: #213e2d;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.jam-inbox-filters button[aria-pressed="true"] { background: #193e2a; border-color: #193e2a; color: #fffaf1; }
+.jam-inbox-filters span { padding-inline-start: .25rem; font-variant-numeric: tabular-nums; }
+#jam-orders-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  align-items: start;
+  gap: .9rem;
+  padding: 0;
+  list-style: none;
+}
+.jam-inbox-card {
+  --stage-bg: #fff5da;
+  --stage-line: #b8801e;
+  --stage-chip: #f2deaa;
+  --stage-ink: #59400e;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #1d362824;
+  border-inline-start: 4px solid var(--stage-line);
+  border-radius: .65rem;
+  background: var(--stage-bg);
+}
+.jam-inbox-card[data-stage="confirmed"] {
+  --stage-bg: #ecf4ff; --stage-line: #537fac; --stage-chip: #d7e6fb; --stage-ink: #24466b;
+}
+.jam-inbox-card[data-stage="completed"] {
+  --stage-bg: #eef6e7; --stage-line: #73985e; --stage-chip: #dbead0; --stage-ink: #315329;
+}
+.jam-inbox h2 { font-size: 1.17rem; overflow-wrap: anywhere; }
+.jam-inbox-badge {
+  padding: .2rem .55rem;
+  border-radius: .45rem;
+  background: var(--stage-chip);
+  color: var(--stage-ink);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.jam-inbox-meta { margin-block: .6rem; }
+.jam-inbox-meta strong { overflow-wrap: anywhere; min-width: 0; }
+#jam-orders-list time { color: #435d4b; font-size: .83rem; }
+#jam-orders-list ul { margin-block: .7rem; padding: 0; list-style: none; }
+#jam-orders-list ul li { padding-block: .35rem; border-top: 1px solid #1d362824; font-size: .91rem; }
+.jam-inbox-card footer { padding-block-start: .55rem; border-top: 1px solid #1d362824; }
+.jam-inbox-action { background: var(--stage-chip); border-color: var(--stage-line); color: var(--stage-ink); }
+.jam-inbox button:focus-visible, .jam-inbox-card:focus-visible { outline: 2px solid #385b45; outline-offset: 3px; }
+.jam-inbox-header button:focus-visible { outline-color: #d7efd1; }

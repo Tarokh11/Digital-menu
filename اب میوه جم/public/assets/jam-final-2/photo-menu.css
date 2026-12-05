@@ -1,0 +1,89 @@
+.nova-catalog[data-columns="1"] .nova-product[data-no-product-photo] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nova-catalog[data-columns="1"] .nova-product[data-order-volumes] {
+  row-gap: .2rem;
+  cursor: pointer;
+}
+.nova-product[data-order-volumes] > .nova-product-image,
+.nova-product[data-order-volumes] > .nova-product-copy {
+  align-self: start;
+}
+.nova-product[data-order-volumes] .nova-product-price {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.jam-order-volume-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  min-width: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nova-muted);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.nova-menu .jam-order-volume-toggle:focus-visible {
+  outline: 0;
+  color: var(--nova-accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.jam-order-volume-toggle::after {
+  content: "";
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  margin-inline-end: .12rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.jam-order-volume-toggle[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.jam-order-volumes {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: default;
+}
+.jam-order-volumes li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: .8rem;
+  min-height: 44px;
+  border-top: 1px solid var(--nova-line);
+  font-size: .9rem;
+}
+.jam-order-volumes li strong { margin-inline-start: auto; font-weight: 400; }
+.nova-product .jam-order-add,
+.jam-order-volumes li .jam-order-control {
+  border: 0;
+  padding-inline: .15rem;
+  background: transparent;
+  color: var(--nova-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .27em;
+}
+
+.nova-collection + .nova-collection {
+  margin-block-start: 0;
+  padding-block-start: calc(2rem + 20px);
+  border-top: 0;
+}
+
+.nova-catalog[data-columns="1"] .nova-product:nth-last-child(1 of .nova-product:not([hidden])) {
+  border-bottom: 0;
+}

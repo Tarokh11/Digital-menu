@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'sha256-PE3xuupogyVmvBaRfxOq3eP/LW5knZqWnBxKfnGOpMI='; script-src 'self' 'sha256-rzm9tEeT/FTWz8hmHVKpZd4y9zkNWonUCcCpW+sgf+Y='; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1dfbf">
+  <meta name="description" content="منوی آب میوه جم؛ آبمیوه، ویتامینه، اسموتی، شیک، آیس‌پک و بستنی.">
+  <title>نسخه ی نهایی 2 - عکس ها کامل شده</title>
+  <link rel="icon" href="/standalone/assets/hero/citrus.webp" type="image/webp">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./menu-descriptions.css?v=regular-item-text">
+
+<link rel="stylesheet" href="./skeleton.css">
+<script src="./skeleton.js"></script>
+
+<link rel="stylesheet" href="./back-to-top.css">
+<link rel="stylesheet" href="./orders.css?v=cart-name">
+<link rel="stylesheet" href="./photo-menu.css?v=inline-size">
+<link rel="stylesheet" href="./photo-grid.css?v=8008-price-before-details">
+<link rel="stylesheet" href="./photo-grid-open.css?v=8008-price-before-details">
+<link rel="stylesheet" href="./photo-grid-cream-categories.css">
+
+<style>
+  .nova-controls#nova-controls { --nova-search-width: 324px; }
+  .nova-controls#nova-controls[data-stuck] {
+    grid-template-columns: minmax(0, var(--nova-search-width)) minmax(0, 1fr);
+    grid-template-areas: "search categories";
+  }
+  .nova-controls#nova-controls[data-stuck] .nova-search { display: flex; }
+  #nova-search-form { gap: 5px; padding-inline: 5px; }
+  #nova-search-form input { flex: 1; width: auto; min-width: 0; text-align: start; }
+  #nova-search-form #nova-clear-search { position: static; margin-inline-end: 0; }
+  #nova-search-form .jam-layout-control {
+    flex: 0 0 auto;
+    gap: 2px;
+    margin: 0;
+    border: 1px solid var(--nova-line);
+    border-radius: 999px;
+    background: var(--nova-paper);
+    direction: rtl;
+  }
+  #nova-search-form .jam-layout-control button {
+    position: static;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: .85rem;
+  }
+  #nova-search-form .jam-layout-control button[aria-pressed="true"] {
+    background: var(--nova-accent);
+    color: #fff8eb;
+  }
+  #nova-search-form .jam-layout-control button[aria-pressed="true"]:focus-visible { outline-color: #fff8eb; }
+  .jam-preview-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    align-self: stretch;
+    margin-block-start: auto;
+    gap: 4px;
+  }
+  .jam-preview-card-actions > .jam-grid-description {
+    grid-area: 1 / 1;
+    font-size: .73rem;
+  }
+  .jam-preview-card-actions > .jam-grid-description[open] { grid-column-end: -1; }
+  .jam-preview-card-actions > .jam-grid-description summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+  .jam-preview-card-actions > .jam-grid-description summary::after {
+    content: "";
+    margin-inline-start: .2em;
+    border: .22em solid transparent;
+    border-block-start-color: currentColor;
+    transform: translateY(.12em);
+  }
+  .jam-preview-card-actions > .jam-grid-description[open] summary::after {
+    transform: rotate(180deg) translateY(.12em);
+  }
+  .nova-menu .nova-catalog[data-columns="3"] .jam-preview-card-actions > :is(.jam-order-add, .jam-order-volume-toggle) {
+    grid-area: 1 / 2;
+    z-index: 1;
+    justify-self: end;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: .73rem;
+    line-height: 1.3;
+    text-align: end;
+  }
+  .jam-preview-card-actions > .jam-order-volume-toggle::after { display: none; }
+  @media (max-width: 700px) {
+    #nova-search-form {
+      position: sticky;
+      top: var(--nova-header-height);
+      z-index: 21;
+      background: var(--nova-paper);
+    }
+    #nova-search-form + #nova-controls { top: calc(var(--nova-header-height) + 48px); }
+    .nova-catalog, .nova-collection { scroll-margin-top: calc(var(--nova-nav-height) + 68px); }
+  }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 230ms;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition { pointer-events: none; }
+</style>
+</head>
+<body class="nova-menu jam-open-grid jam-cream jam-cream-categories" >
+
+<a class="nova-skip" href="#menu-catalog">رفتن به منو</a>
+<div class="nova-shell" id="top">
+
+
+  <header class="nova-header">
+    <button class="nova-theme-toggle" id="nova-theme-toggle" type="button" aria-label="تم رنگی" aria-expanded="false" aria-controls="nova-theme-panel" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="nova-theme-panel" id="nova-theme-panel" role="group" aria-label="تنظیمات نمایش" hidden>
+      <section class="nova-hero-picker jam-hero-menu" aria-labelledby="jam-hero-menu-title">
+        <h2 id="jam-hero-menu-title">تصویر اصلی منو</h2>
+        <div class="nova-hero-options">
+          <button type="button" aria-controls="nova-citrus" aria-pressed="true">
+            <img src="/standalone/assets/hero/sunlit-refreshments.webp?v=hq" alt="" width="96" height="64" loading="lazy">
+            <span>مرکبات</span>
+          </button>
+          <button type="button" aria-controls="nova-pomegranate" aria-pressed="false">
+            <img src="/standalone/assets/hero/jam-pomegranate-orange.webp" alt="" width="96" height="64" loading="lazy">
+            <span>انار و پرتقال</span>
+          </button>
+          <button type="button" aria-controls="nova-pistachio" aria-pressed="false">
+            <img src="/standalone/assets/hero/jam-pistachio-saffron.webp" alt="" width="96" height="64" loading="lazy">
+            <span>پسته و زعفران</span>
+          </button>
+        </div>
+      </section>
+      <h2 id="nova-theme-title">تم رنگی</h2>
+      <button class="nova-theme-option" type="button" data-nova-theme="forest" aria-pressed="true">
+        <span>کرم گرم و دارچینی</span><span class="nova-theme-swatch" data-nova-palette="forest" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="navy" aria-pressed="false">
+        <span>سرمه‌ای و مرواریدی</span><span class="nova-theme-swatch" data-nova-palette="navy" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="burgundy" aria-pressed="false">
+        <span>زرشکی و رز چرک</span><span class="nova-theme-swatch" data-nova-palette="burgundy" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="espresso" aria-pressed="false">
+        <span>اسپرسو و شتری</span><span class="nova-theme-swatch" data-nova-palette="espresso" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="pistachio" aria-pressed="false">
+        <span>پسته‌ای و زیتونی</span><span class="nova-theme-swatch" data-nova-palette="pistachio" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="peach" aria-pressed="false">
+        <span>هلویی و آجری</span><span class="nova-theme-swatch" data-nova-palette="peach" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="nova-theme-option" type="button" data-nova-theme="lavender" aria-pressed="false">
+        <span>یاسی و آلویی</span><span class="nova-theme-swatch" data-nova-palette="lavender" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <a class="nova-brand" href="#top" aria-label="Jam، بازگشت به بالای صفحه">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32C8 32 3 19 6 9c10 0 20 8 14 23Z"/><path d="M20 32C13 14 23 3 35 4c2 13-5 24-15 28Z"/></svg>
+      <span lang="en" dir="ltr">Jam</span>
+    </a>
+  </header>
+
+  <main>
+    <h1 class="sr-only">منوی آب میوه جم</h1>
+    <div class="nova-hero-stage">
+
+      <div class="nova-hero nova-hero--citrus" id="nova-citrus">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/standalone/assets/hero/sunlit-refreshments.webp?v=hq" width="941" height="1672">
+          <img class="nova-hero-art" src="/standalone/assets/hero/citrus.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+        <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو</a>
+      </div>
+      <div class="nova-hero nova-hero--feature" id="nova-pomegranate" hidden>
+        <img class="nova-hero-art" src="/standalone/assets/hero/jam-pomegranate-orange.webp" alt="دو لیوان آب‌انار و آب‌پرتقال خونی" width="1024" height="1536" loading="lazy" decoding="async">
+        <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو</a>
+      </div>
+      <div class="nova-hero nova-hero--feature" id="nova-pistachio" hidden>
+        <img class="nova-hero-art" src="/standalone/assets/hero/jam-pistachio-saffron.webp" alt="شیک پسته و شیک زعفرانی" width="1024" height="1536" loading="lazy" decoding="async">
+        <a class="nova-hero-cta" href="#menu-catalog" data-menu-jump>دیدن منو</a>
+      </div>
+    </div>
+
+    <div class="nova-controls" id="nova-controls">
+      <form class="nova-search" data-skeleton-box role="search" id="nova-search-form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <label class="sr-only" for="nova-search">نام محصول یا دسته‌بندی</label>
+        <input id="nova-search" type="search" placeholder="نام محصول یا دسته‌بندی…" autocomplete="off">
+        <button type="button" id="nova-clear-search" aria-label="پاک کردن جستجو" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <div class="nova-grid-picker jam-layout-control" id="jam-grid-picker" role="group" aria-label="تعداد ستون‌های منو" hidden>
+          <button type="button" data-columns="2" aria-pressed="true" aria-label="۲ ستونه" title="۲ ستونه"><span aria-hidden="true"></span>۲</button>
+          <button type="button" data-columns="3" aria-pressed="false" aria-label="۳ ستونه" title="۳ ستونه"><span aria-hidden="true"></span>۳</button>
+        </div>
+      </form>
+      <nav class="nova-tabs" aria-label="دسته‌بندی نوشیدنی‌ها">
+        <a href="#menu-catalog" data-skeleton-box data-menu-jump aria-current="location">همه</a>
+        <a href="#collection-1" data-skeleton-box data-menu-jump>ویتامینه</a>
+        <a href="#natural-juices" data-skeleton-box data-menu-jump>آبمیوه طبیعی</a>
+        <a href="#collection-2" data-skeleton-box data-menu-jump>آبمیوه ترکیبی</a>
+        <a href="#collection-3" data-skeleton-box data-menu-jump>اسموتی</a>
+        <a href="#collection-4" data-skeleton-box data-menu-jump>شیک</a>
+        <a href="#collection-5" data-skeleton-box data-menu-jump>آیس‌پک</a>
+        <a href="#collection-6" data-skeleton-box data-menu-jump>اسکوپ بستنی</a>
+        <a href="#collection-7" data-skeleton-box data-menu-jump>چغندر و ترکیبات</a>
+        <a href="#collection-8" data-skeleton-box data-menu-jump>ویژه</a>
+      </nav>
+    </div>
+
+    <div class="nova-catalog" id="menu-catalog" data-columns="2">
+      <p class="nova-search-status" id="nova-search-status" role="status" aria-live="polite"></p>
+
+      <section class="nova-collection" id="collection-1" aria-labelledby="collection-1-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-1-title"><span data-skeleton-text>ویتامینه</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="b7b8897149bab1a7" data-nova-card data-search="هویج بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/fc16144462d363ceba04.webp" alt="" width="512" height="640" loading="eager" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۹۵٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">آب هویج، بستنی سنتی زعفرانی، بدون افزدونی</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="82a6489a4d6e4e6a" data-nova-card data-search="شیر موز ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/018bd8f23e36262ccbb7.webp" alt="" width="512" height="640" loading="eager" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">شیر پاستوریزه پرچرب، موز، بستنی وانیلی، بدون افزودنی</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="b39e52385251dd3f" data-nova-card data-search="شیر موز خرما ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/eb8344c67e98825d027e.webp" alt="" width="512" height="640" loading="eager" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز خرما</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۷۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="86084f1de5ecf58b" data-nova-card data-search="شیر موز پسته ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/9d2fe04e7a158c3478f7.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="b295b99acd768353" data-nova-card data-search="شیر انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/ddf84ad2447f0462.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="723ca3f012f8fce0" data-nova-card data-search="شیر انبه بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/216bac030ed7a391.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر انبه بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="7db1965d2ffa1f63" data-nova-card data-search="شیر موز انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/26dd179d590f3a6f0ba8.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر موز انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="de4a2705a7044558" data-nova-card data-search="انبه موز خرما ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/1201c15aaf565769.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انبه موز خرما</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">ترکیب انبه، موز، خرما، شیر پاستوریزه پرچرب</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="abfced4a5230ce47" data-nova-card data-search="شیر پسته ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/34d1298840dda4e81266.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۷۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">شیر پاستو ریزه پر چرب، پسته، بستنی وانیل پسته، پودر نارگیل، بدون افزودنی</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="9bddec6bac60238b" data-nova-card data-search="شیر پسته انبه ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/8a3e9b69bea066d6bae2.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+
+          <article class="nova-product" data-order-id="55655497ffdb3fb6" data-nova-card data-search="معجون میکس ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/335a5b7b617a2746e19f.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>معجون میکس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۷۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">بستنی معجون، بستنی وانیل پسته، شیر پاستوریزه پرچرب، پودر نارگیل، موز، خرما، پسته، گردو</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="57373a35a744cbee" data-nova-card data-search="شاه‌توت بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/e75462ac51468ca4a42a.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شاه‌توت بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="58c83bda628438ee" data-nova-card data-search="پرتقال بستنی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/4b6c0161baa697f8.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال بستنی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="69dd59708a1c0f7d" data-nova-card data-search="شیر پسته توت‌فرنگی ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/5dede1cdb69749fe.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیر پسته شاتوت ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/af8dc9ceeb02307d.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیر پسته شاتوت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="4061920b05834d76" data-nova-card data-search="آووکادو موز عسل ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/b1e7ae0464a225f9.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو موز عسل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="16b2a76aea33b701" data-nova-card data-search="آووکادو انبه موز ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/d9510db5900bf2e1.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو انبه موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2101429c4ac5c042" data-nova-card data-search="شیک آووکادو ویتامینه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/5a21b7de63ab84d2.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک آووکادو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="natural-juices" aria-labelledby="natural-juices-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="natural-juices-title"><span data-skeleton-text>آبمیوه طبیعی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب انار آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/fc32e904b0c2e35c19c8.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب انار</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۲۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-07fb02aca9f52814">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-07fb02aca9f52814" hidden><li><span>لیوانی (۴۰۰ میلی‌لیتر)</span><strong>۲۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="4d0b2e689a94cfca" data-option-name="آب انار · لیوانی (۴۰۰ میلی‌لیتر)" data-option-price="250000" aria-label="افزودن آب انار · لیوانی (۴۰۰ میلی‌لیتر) به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۸۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="14c698d7cc72b9f0" data-option-name="آب انار · ۵۰۰ میلی‌لیتر" data-option-price="280000" aria-label="افزودن آب انار · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۵۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b195a64af14c5a34" data-option-name="آب انار · یک لیتر" data-option-price="550000" aria-label="افزودن آب انار · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب زرشک آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/c13b71d04fcbb663e460.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب زرشک</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۱۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-9ceb1d2918e66a75">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-9ceb1d2918e66a75" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="8bf0d4330f8c17c2" data-option-name="آب زرشک · ۴۰۰ میلی‌لیتر" data-option-price="150000" aria-label="افزودن آب زرشک · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۱۷۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="dd708e4a29e42800" data-option-name="آب زرشک · ۵۰۰ میلی‌لیتر" data-option-price="170000" aria-label="افزودن آب زرشک · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۳۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="311b567ddff25540" data-option-name="آب زرشک · یک لیتر" data-option-price="330000" aria-label="افزودن آب زرشک · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب زغال‌اخته آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/c3feab96255ea3c5edaa.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب زغال‌اخته</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۲۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-1fcca7dba3cc01fa">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-1fcca7dba3cc01fa" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="60e9122d68cc7b09" data-option-name="آب زغال‌اخته · ۴۰۰ میلی‌لیتر" data-option-price="295000" aria-label="افزودن آب زغال‌اخته · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۵۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="d49e3c92c88067ff" data-option-name="آب زغال‌اخته · ۵۰۰ میلی‌لیتر" data-option-price="355000" aria-label="افزودن آب زغال‌اخته · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="bfe9b01363ab72f4" data-option-name="آب زغال‌اخته · یک لیتر" data-option-price="700000" aria-label="افزودن آب زغال‌اخته · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب شاتوت آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/cc55ef7c80bdb92d58a7.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب شاتوت</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۳۱۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-7271130491f8eadf">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-7271130491f8eadf" hidden><li><span>لیوانی (۴۰۰ میلی‌لیتر)</span><strong>۳۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="a557ddc86f14f940" data-option-name="آب شاتوت · لیوانی (۴۰۰ میلی‌لیتر)" data-option-price="310000" aria-label="افزودن آب شاتوت · لیوانی (۴۰۰ میلی‌لیتر) به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۴۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="aa12ca54dd5cca90" data-option-name="آب شاتوت · ۵۰۰ میلی‌لیتر" data-option-price="430000" aria-label="افزودن آب شاتوت · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۸۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="89b60288d8d32ae4" data-option-name="آب شاتوت · یک لیتر" data-option-price="850000" aria-label="افزودن آب شاتوت · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-nova-card data-search="آب هندوانه آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/64c753fc52d1982f7b78.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب هندوانه</span></h3>
+            <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+          </div>
+        </article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب کرفس آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/e2c8fa329d4bc3da7957.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب کرفس</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۱۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-61be316d4eeeee95">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-61be316d4eeeee95" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3e7aa8097c1e8bdd" data-option-name="آب کرفس · ۴۰۰ میلی‌لیتر" data-option-price="195000" aria-label="افزودن آب کرفس · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="bad37a3a802017ce" data-option-name="آب کرفس · ۵۰۰ میلی‌لیتر" data-option-price="220000" aria-label="افزودن آب کرفس · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b6cb574a5c4120c0" data-option-name="آب کرفس · یک لیتر" data-option-price="420000" aria-label="افزودن آب کرفس · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب گریپ‌فروت آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/f4c15cd427b77893646a.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب گریپ‌فروت</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۱۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-f417563990edb3c5">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-f417563990edb3c5" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="df65ecfd26e0152a" data-option-name="آب گریپ‌فروت · ۴۰۰ میلی‌لیتر" data-option-price="195000" aria-label="افزودن آب گریپ‌فروت · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="59e18172ee45a59f" data-option-name="آب گریپ‌فروت · ۵۰۰ میلی‌لیتر" data-option-price="210000" aria-label="افزودن آب گریپ‌فروت · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6b461a1c40b27b85" data-option-name="آب گریپ‌فروت · یک لیتر" data-option-price="420000" aria-label="افزودن آب گریپ‌فروت · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب سیب طبیعی آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/885c605354d226d532b4.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب سیب طبیعی</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۲۱۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-9413ab534e238d15">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-9413ab534e238d15" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="335c46731fa97c8c" data-option-name="آب سیب طبیعی · ۴۰۰ میلی‌لیتر" data-option-price="210000" aria-label="افزودن آب سیب طبیعی · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="91c8329f3c83073f" data-option-name="آب سیب طبیعی · ۵۰۰ میلی‌لیتر" data-option-price="230000" aria-label="افزودن آب سیب طبیعی · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="59ecd307ee42b8d5" data-option-name="آب سیب طبیعی · یک لیتر" data-option-price="420000" aria-label="افزودن آب سیب طبیعی · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب هویج طبیعی آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/b5b8d241444a1cf7a397.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب هویج طبیعی</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۱۶۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-75fe20874952c7d6">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-75fe20874952c7d6" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۶۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6c04f14dee4309cf" data-option-name="آب هویج طبیعی · ۴۰۰ میلی‌لیتر" data-option-price="160000" aria-label="افزودن آب هویج طبیعی · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۱۷۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="bb43e564d7b8fb21" data-option-name="آب هویج طبیعی · ۵۰۰ میلی‌لیتر" data-option-price="170000" aria-label="افزودن آب هویج طبیعی · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۳۴۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="29896bd7aecf2f3e" data-option-name="آب هویج طبیعی · یک لیتر" data-option-price="340000" aria-label="افزودن آب هویج طبیعی · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-volumes data-nova-card data-search="آب پرتقال طبیعی آبمیوه طبیعی">
+          <div class="nova-product-image">
+            <img data-skeleton-image src="/standalone/assets/jam-products/68f1f172989a5ce7445b.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          </div>
+          <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب پرتقال طبیعی</span></h3>
+            <p class="nova-product-price"><span>از</span><strong>۲۲۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-e6e8fb242c3cd85c">انتخاب اندازه</button></p>
+          </div>
+        <ul class="jam-order-volumes" id="sizes-e6e8fb242c3cd85c" hidden><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="0cdc8a9608afa2ef" data-option-name="آب پرتقال طبیعی · ۵۰۰ میلی‌لیتر" data-option-price="220000" aria-label="افزودن آب پرتقال طبیعی · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="4a924c4db806ee52" data-option-name="آب پرتقال طبیعی · یک لیتر" data-option-price="430000" aria-label="افزودن آب پرتقال طبیعی · یک لیتر به سبد">افزودن</button></li></ul></article>
+        <article class="nova-product" data-order-id="9adbd8b67edcae04" data-nova-card data-search="آب لیمو شیرین آبمیوه طبیعی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/6039ceba5c0d8451.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب لیمو شیرین</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۲۷۵٬۰۰۰</strong><span>تومان</span></p>
+          </div>
+        </article>
+        <article class="nova-product" data-nova-card data-search="آب آناناس آبمیوه طبیعی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/6039ceba5c0d8451.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+            <h3><span data-skeleton-text>آب آناناس</span></h3>
+            <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+          </div>
+        </article>
+        <article class="nova-product" data-order-id="fa8a2517ca4968b3" data-nova-card data-search="زنجبیل (یک شات) آبمیوه طبیعی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/6039ceba5c0d8451.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+            <h3><span data-skeleton-text>زنجبیل (یک شات)</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="nova-collection" id="collection-2" aria-labelledby="collection-2-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-2-title"><span data-skeleton-text>آبمیوه ترکیبی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-volumes data-nova-card data-search="هویج سیب آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/885c605354d226d532b4.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج سیب</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۱۸۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-ff1f28c6215b8a69">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-ff1f28c6215b8a69" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۸۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b8d0b14a79d70247" data-option-name="هویج سیب · ۴۰۰ میلی‌لیتر" data-option-price="185000" aria-label="افزودن هویج سیب · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3da064c11bb8ff38" data-option-name="هویج سیب · ۵۰۰ میلی‌لیتر" data-option-price="200000" aria-label="افزودن هویج سیب · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ca7888cb770ff4e5" data-option-name="هویج سیب · یک لیتر" data-option-price="400000" aria-label="افزودن هویج سیب · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="هویج کرفس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/913fd41a890675e48ffd.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>هویج کرفس</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۱۴۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-fe22d5147e8489f4">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-fe22d5147e8489f4" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۴۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="e2fcda3e8d30e9fe" data-option-name="هویج کرفس · ۴۰۰ میلی‌لیتر" data-option-price="145000" aria-label="افزودن هویج کرفس · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۱۶۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="2ac1162b58109f75" data-option-name="هویج کرفس · ۵۰۰ میلی‌لیتر" data-option-price="160000" aria-label="افزودن هویج کرفس · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۳۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="8e52f693919b63d1" data-option-name="هویج کرفس · یک لیتر" data-option-price="310000" aria-label="افزودن هویج کرفس · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب کرفس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/ed0eec6782cfaed86e13.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب کرفس</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۱۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-545e656460d9520a">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-545e656460d9520a" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="20ebf67b1bc17acc" data-option-name="سیب کرفس · ۴۰۰ میلی‌لیتر" data-option-price="195000" aria-label="افزودن سیب کرفس · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6530ce855762e73d" data-option-name="سیب کرفس · ۵۰۰ میلی‌لیتر" data-option-price="220000" aria-label="افزودن سیب کرفس · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="59f8ae7287862a14" data-option-name="سیب کرفس · یک لیتر" data-option-price="420000" aria-label="افزودن سیب کرفس · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب لیموترش آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/570ccaa875ec3561e5ea.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۱۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-88089da7f7aee2e2">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-88089da7f7aee2e2" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="4b823bf38de99819" data-option-name="سیب لیموترش · ۴۰۰ میلی‌لیتر" data-option-price="210000" aria-label="افزودن سیب لیموترش · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۳۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ce798bd8317f43a5" data-option-name="سیب لیموترش · ۵۰۰ میلی‌لیتر" data-option-price="235000" aria-label="افزودن سیب لیموترش · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="4c1735485224b506" data-option-name="سیب لیموترش · یک لیتر" data-option-price="450000" aria-label="افزودن سیب لیموترش · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب کرفس لیموترش آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/ed0eec6782cfaed86e13.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب کرفس لیموترش</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۱۹۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-8a4ae055a85d5699">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-8a4ae055a85d5699" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۱۹۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="1e3ac3eab72b6c5f" data-option-name="سیب کرفس لیموترش · ۴۰۰ میلی‌لیتر" data-option-price="190000" aria-label="افزودن سیب کرفس لیموترش · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="5c348ab33bee807a" data-option-name="سیب کرفس لیموترش · ۵۰۰ میلی‌لیتر" data-option-price="210000" aria-label="افزودن سیب کرفس لیموترش · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۴۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="90b4a341aa4e7fe2" data-option-name="سیب کرفس لیموترش · یک لیتر" data-option-price="420000" aria-label="افزودن سیب کرفس لیموترش · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب پرتقال آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/01949b5c3a3cbbf20812.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب پرتقال</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-ad98b1ce30bb35c5">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-ad98b1ce30bb35c5" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="49929e82dc11f4d6" data-option-name="سیب پرتقال · ۴۰۰ میلی‌لیتر" data-option-price="250000" aria-label="افزودن سیب پرتقال · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۹۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6fe1aecee6bd57af" data-option-name="سیب پرتقال · ۵۰۰ میلی‌لیتر" data-option-price="290000" aria-label="افزودن سیب پرتقال · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۵۷۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b68fe13415bb1e7a" data-option-name="سیب پرتقال · یک لیتر" data-option-price="570000" aria-label="افزودن سیب پرتقال · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="82876bb89db9eff6" data-nova-card data-search="سیب موز آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/c4845cd9d9c97ea0.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="50b64b6d317866c3" data-nova-card data-search="سیب موز دارچین آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/ec623a42d5bb8a38.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز دارچین</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="e78b064fcfe333b3" data-nova-card data-search="سیب لیمو زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/673846d737aae78d.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیمو زنجبیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۵۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="d6db83d57bc7e675" data-nova-card data-search="سیب آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/8833b7be8867b46d.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2f32b665cc81fc13" data-nova-card data-search="سیب پرتقال آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/359f3a213b75bb3d.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب پرتقال آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="6db2861e067862f8" data-nova-card data-search="پرتقال آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/0dd9be7649f3dc81.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="babaa4b83f99a7ca" data-nova-card data-search="سیب موز آناناس آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/14b3ac4b1c36c206.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="b9c9cdc3318d5fe7" data-nova-card data-search="سیب آناناس زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/8dbffae21df9aaa3.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس زنجبیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب لیموترش زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/a1d6245cbd85500ef489.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش زنجبیل</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۶۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-fcf2811b1c7cb3dc">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-fcf2811b1c7cb3dc" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۶۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ef76625cad262a2d" data-option-name="سیب لیموترش زنجبیل · ۴۰۰ میلی‌لیتر" data-option-price="265000" aria-label="افزودن سیب لیموترش زنجبیل · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ac3cd161f84231dd" data-option-name="سیب لیموترش زنجبیل · ۵۰۰ میلی‌لیتر" data-option-price="310000" aria-label="افزودن سیب لیموترش زنجبیل · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۶۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="a863e61fdb91f935" data-option-name="سیب لیموترش زنجبیل · یک لیتر" data-option-price="620000" aria-label="افزودن سیب لیموترش زنجبیل · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="پرتقال لیمو شیرین آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/orange-sweet-lemon.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال لیمو شیرین</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-735f7756d4635c69">انتخاب اندازه</button></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">ترکیب آبمیوه لیمو شیرین و پرتقال طبیعی، بدون افزودنی، 12 ساعت ماندگاری</p></details>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-735f7756d4635c69" hidden><li><span>لیوانی (۴۰۰ میلی‌لیتر)</span><strong>۲۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6a73b2649117adfb" data-option-name="پرتقال لیمو شیرین · لیوانی (۴۰۰ میلی‌لیتر)" data-option-price="250000" aria-label="افزودن پرتقال لیمو شیرین · لیوانی (۴۰۰ میلی‌لیتر) به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۲۸۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6b4cde847665efeb" data-option-name="پرتقال لیمو شیرین · ۵۰۰ میلی‌لیتر" data-option-price="280000" aria-label="افزودن پرتقال لیمو شیرین · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۵۶۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="c921d30e189acc3d" data-option-name="پرتقال لیمو شیرین · یک لیتر" data-option-price="560000" aria-label="افزودن پرتقال لیمو شیرین · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="آب سیب و زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/568a58ee97a4e0525829.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آب سیب و زنجبیل</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۶۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-e09ad3ca08c9bb5d">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-e09ad3ca08c9bb5d" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۶۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="6b265aaa899a0ba6" data-option-name="آب سیب و زنجبیل · ۴۰۰ میلی‌لیتر" data-option-price="265000" aria-label="افزودن آب سیب و زنجبیل · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="a28c94c2b96fdbbb" data-option-name="آب سیب و زنجبیل · ۵۰۰ میلی‌لیتر" data-option-price="320000" aria-label="افزودن آب سیب و زنجبیل · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۶۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="1e42185b988da4ee" data-option-name="آب سیب و زنجبیل · یک لیتر" data-option-price="650000" aria-label="افزودن آب سیب و زنجبیل · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="کرفس لیموترش زنجبیل آبمیوه ترکیبی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/3a012ba14c496258.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کرفس، لیموترش و زنجبیل</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-a438722d5d4893cb">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-a438722d5d4893cb" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="fc3be5afe82132b4" data-option-name="کرفس، لیموترش و زنجبیل · ۴۰۰ میلی‌لیتر" data-option-price="250000" aria-label="افزودن کرفس، لیموترش و زنجبیل · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="37cc9b41939844b0" data-option-name="کرفس، لیموترش و زنجبیل · ۵۰۰ میلی‌لیتر" data-option-price="300000" aria-label="افزودن کرفس، لیموترش و زنجبیل · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۶۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3fe221cd9b6b93ec" data-option-name="کرفس، لیموترش و زنجبیل · یک لیتر" data-option-price="600000" aria-label="افزودن کرفس، لیموترش و زنجبیل · یک لیتر به سبد">افزودن</button></li></ul></article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-3" aria-labelledby="collection-3-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-3-title"><span data-skeleton-text>اسموتی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/3d313577cd27ffd79f9b.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۳۵۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-a17e8178ebc7b691">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-a17e8178ebc7b691" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۳۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="4ccdf6be07f80946" data-option-name="سیب انبه · ۴۰۰ میلی‌لیتر" data-option-price="350000" aria-label="افزودن سیب انبه · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۴۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="8c808aa689ae8630" data-option-name="سیب انبه · ۵۰۰ میلی‌لیتر" data-option-price="430000" aria-label="افزودن سیب انبه · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۸۶۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="93d5700b97ae0d20" data-option-name="سیب انبه · یک لیتر" data-option-price="860000" aria-label="افزودن سیب انبه · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب موز انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/19531c1424ca56d7982c.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز انبه</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۳۴۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-585513ae287afedc">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-585513ae287afedc" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۳۴۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b1122fdb3ac2ba72" data-option-name="سیب موز انبه · ۴۰۰ میلی‌لیتر" data-option-price="340000" aria-label="افزودن سیب موز انبه · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۴۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="b65aac81cec9b4c6" data-option-name="سیب موز انبه · ۵۰۰ میلی‌لیتر" data-option-price="450000" aria-label="افزودن سیب موز انبه · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۸۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="1edb598b0a44ce23" data-option-name="سیب موز انبه · یک لیتر" data-option-price="800000" aria-label="افزودن سیب موز انبه · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="a2477d48b532c0e0" data-nova-card data-search="پرتقال انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/143ebaf222ae4377.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="afd8e6709bef78f8" data-nova-card data-search="پرتقال انبه موز اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/90c0e4c3824695a6.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال انبه موز</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="467ceb66677f1fb2" data-nova-card data-search="آناناس انبه موز (سیب) اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/c5e0f34fa8e2447e.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آناناس انبه موز (سیب)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="6f09d55d3e2c3b53" data-nova-card data-search="آناناس انبه موز (پرتقال) اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/4193642e93925064.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آناناس انبه موز (پرتقال)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="ad7fdb10c3d34ab4" data-nova-card data-search="سیب انبه آناناس اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/9da8264cb7c7dd18.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/587767e0779c24e99f06.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۷۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-3ada16d14a7f16bd">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-3ada16d14a7f16bd" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۷۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="39bfe2d535861b66" data-option-name="سیب توت‌فرنگی · ۴۰۰ میلی‌لیتر" data-option-price="270000" aria-label="افزودن سیب توت‌فرنگی · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="0a7ca681587110f6" data-option-name="سیب توت‌فرنگی · ۵۰۰ میلی‌لیتر" data-option-price="320000" aria-label="افزودن سیب توت‌فرنگی · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۶۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="d88e4fa852558226" data-option-name="سیب توت‌فرنگی · یک لیتر" data-option-price="650000" aria-label="افزودن سیب توت‌فرنگی · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سیب موز توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/2d54220a67f9bb87.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب موز توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۶۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-7bb3ae5dc6993452">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-7bb3ae5dc6993452" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۶۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="daabfb43dc0984a5" data-option-name="سیب موز توت‌فرنگی · ۴۰۰ میلی‌لیتر" data-option-price="265000" aria-label="افزودن سیب موز توت‌فرنگی · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="9f8921e092210c6f" data-option-name="سیب موز توت‌فرنگی · ۵۰۰ میلی‌لیتر" data-option-price="300000" aria-label="افزودن سیب موز توت‌فرنگی · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۶۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="432e2f67d74644d4" data-option-name="سیب موز توت‌فرنگی · یک لیتر" data-option-price="600000" aria-label="افزودن سیب موز توت‌فرنگی · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="71938abba42b03b9" data-nova-card data-search="پرتقال توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/c6711d4be8d2a1ce.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="04ca12182571107a" data-nova-card data-search="پرتقال موز توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/66415be99499c261.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال موز توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2addd8aaf33ff455" data-nova-card data-search="سیب آناناس توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/8438d9897d7225dc.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب آناناس توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="9d61d0bb10070a85" data-nova-card data-search="آووکادو سیب آناناس اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/5ae2d3d22026a991.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو سیب آناناس</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="5dbcca10fb0f9b56" data-nova-card data-search="آووکادو سیب انبه اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/1ba86336aed3ec95.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آووکادو سیب انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۵۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="06c3b48fb2216bfd" data-nova-card data-search="پرتقال آناناس توت‌فرنگی اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/8bf8ec294248f79c.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>پرتقال آناناس توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="انار شاه‌توت اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/cc55ef7c80bdb92d58a7.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار شاه‌توت</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۳۰۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-18815e914a307aa1">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-18815e914a307aa1" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۳۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3dc10c3426093f8c" data-option-name="انار شاه‌توت · ۴۰۰ میلی‌لیتر" data-option-price="300000" aria-label="افزودن انار شاه‌توت · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۴۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="1ce578529891bc6f" data-option-name="انار شاه‌توت · ۵۰۰ میلی‌لیتر" data-option-price="400000" aria-label="افزودن انار شاه‌توت · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۸۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ea38c6e889eeed9c" data-option-name="انار شاه‌توت · یک لیتر" data-option-price="800000" aria-label="افزودن انار شاه‌توت · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="انار آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/c3feab96255ea3c5edaa.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار آلبالو</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۳۱۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-cc39616007101703">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-cc39616007101703" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۳۱۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="35dbf1615263f3f6" data-option-name="انار آلبالو · ۴۰۰ میلی‌لیتر" data-option-price="310000" aria-label="افزودن انار آلبالو · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="9be42217154045fa" data-option-name="انار آلبالو · ۵۰۰ میلی‌لیتر" data-option-price="350000" aria-label="افزودن انار آلبالو · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۳۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="dc1dc50569aca444" data-option-name="انار آلبالو · یک لیتر" data-option-price="730000" aria-label="افزودن انار آلبالو · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="زرشک آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/b5eb06cb668914ac9123.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک آلبالو</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-8d6e332160afc046">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-8d6e332160afc046" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="84b33e3169a84ed8" data-option-name="زرشک آلبالو · ۴۰۰ میلی‌لیتر" data-option-price="295000" aria-label="افزودن زرشک آلبالو · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۳۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="c7a57ec182cc1beb" data-option-name="زرشک آلبالو · ۵۰۰ میلی‌لیتر" data-option-price="335000" aria-label="افزودن زرشک آلبالو · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3e43e2dd717b195b" data-option-name="زرشک آلبالو · یک لیتر" data-option-price="700000" aria-label="افزودن زرشک آلبالو · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="1b9194c3034ea529" data-nova-card data-search="زرشک آلبالو ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/9028481a77fc7cdd.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک آلبالو ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="4b1f54e941222205" data-nova-card data-search="انار شاه‌توت آلبالو اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/9c723e0499de6831.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار شاه‌توت آلبالو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="انار ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/ffeaa9f9818dbe73.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-e8414dc515016192">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-e8414dc515016192" hidden><li><span>۴۰۰ میلی‌لیتر</span><strong>۲۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="db1477a3b2defc13" data-option-name="انار ذغال‌اخته · ۴۰۰ میلی‌لیتر" data-option-price="295000" aria-label="افزودن انار ذغال‌اخته · ۴۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۳۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="bffc41a5e4f0fcad" data-option-name="انار ذغال‌اخته · ۵۰۰ میلی‌لیتر" data-option-price="335000" aria-label="افزودن انار ذغال‌اخته · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="062c95bdce251ce0" data-option-name="انار ذغال‌اخته · یک لیتر" data-option-price="700000" aria-label="افزودن انار ذغال‌اخته · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="زرشک ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/804fd65638484a899d50.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زرشک ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۲۹۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-53a5e1a9f6b88961">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-53a5e1a9f6b88961" hidden><li><span>لیوانی (۴۰۰ میلی‌لیتر)</span><strong>۲۹۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="887059ae04d028da" data-option-name="زرشک ذغال‌اخته · لیوانی (۴۰۰ میلی‌لیتر)" data-option-price="295000" aria-label="افزودن زرشک ذغال‌اخته · لیوانی (۴۰۰ میلی‌لیتر) به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۵۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="a12dceab6508e24a" data-option-name="زرشک ذغال‌اخته · ۵۰۰ میلی‌لیتر" data-option-price="350000" aria-label="افزودن زرشک ذغال‌اخته · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۰۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="55c2e2a74019448f" data-option-name="زرشک ذغال‌اخته · یک لیتر" data-option-price="700000" aria-label="افزودن زرشک ذغال‌اخته · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="c7f56148e2f0976f" data-nova-card data-search="انار آلبالو ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/601023d00a7cef3b.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انار آلبالو ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="میکس میوه‌های قرمز اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/413b55c47309278d5b7c.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>میکس میوه‌های قرمز</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۳۲۰٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-8a9498b9a055aefb">انتخاب اندازه</button></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">میکس آب انار، آلبالو، زغال اخته، توت فرنگی، شاتوت، بدون افزودنی</p></details>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-8a9498b9a055aefb" hidden><li><span>لیوانی (۴۰۰ میلی‌لیتر)</span><strong>۳۲۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="d82753c08b9f6366" data-option-name="میکس میوه‌های قرمز · لیوانی (۴۰۰ میلی‌لیتر)" data-option-price="320000" aria-label="افزودن میکس میوه‌های قرمز · لیوانی (۴۰۰ میلی‌لیتر) به سبد">افزودن</button></li><li><span>۵۰۰ میلی‌لیتر</span><strong>۳۶۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="3e4ca828ba8c1fff" data-option-name="میکس میوه‌های قرمز · ۵۰۰ میلی‌لیتر" data-option-price="365000" aria-label="افزودن میکس میوه‌های قرمز · ۵۰۰ میلی‌لیتر به سبد">افزودن</button></li><li><span>یک لیتر</span><strong>۷۳۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="e9a4519fd2f27e26" data-option-name="میکس میوه‌های قرمز · یک لیتر" data-option-price="735000" aria-label="افزودن میکس میوه‌های قرمز · یک لیتر به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="4b6c722723d3021c" data-nova-card data-search="کرفس لیموترش ذغال‌اخته اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/cdc62f67d74de615.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کرفس لیموترش ذغال‌اخته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="50a69bc2a0c44d8b" data-nova-card data-search="سیب انبه شاه‌توت اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/95dc71f5c651269d.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب انبه شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="02e819913f93fd15" data-nova-card data-search="اسموتی سیب و موز اسموتی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/3d313577cd27ffd79f9b.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>اسموتی سیب و موز</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۲۹۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">۵۰۰ میلی‌لیتر</p></details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-4" aria-labelledby="collection-4-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-4-title"><span data-skeleton-text>شیک</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="11adbbccd7d93190" data-nova-card data-search="شیک وانیل شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/585a545feed9dd446d46.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک وانیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="8d362b758d3fdaf6" data-nova-card data-search="شیک نسکافه شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/22aae9dae39ae31ce55f.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="652425ca26d11776" data-nova-card data-search="شیک کارامل شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/2b2f071d6b9dd1fed163.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="aac2274ab81730bb" data-nova-card data-search="شیک شکلات شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/b33382df06f6bcd6.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="d570070c8a56f70b" data-nova-card data-search="شیک دارک شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/a5c99dc037ffcbc7164f.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="469586449d4fa75a" data-nova-card data-search="شیک موز شکلات شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/30754471cc79d55ae4db.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="f06883025a506b04" data-nova-card data-search="شیک کیت‌کت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/d995103ddaf3030be90e.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="740664f86b20b0a9" data-nova-card data-search="شیک انبه شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/4c6ecd1b4c9c80c50f85.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="e7a63fa51dd43d1f" data-nova-card data-search="شیک توت‌فرنگی شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/76ea45be9ad8d98f.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="3bf2d4aa76a4af18" data-nova-card data-search="شیک شاه‌توت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/f23b3186905fc3584955.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="39bdfe6d33e2604b" data-nova-card data-search="شیک نوتلا شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/27baa2d121d0664d106b.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک نوتلا</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="e906444571bd6638" data-nova-card data-search="شیک بادام‌زمینی شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/97c525a8137ae5b737a8.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک بادام‌زمینی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="01d878660a4c19cd" data-nova-card data-search="شیک وانیل پسته شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/836b77c1441f8b255a60.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="563e384251892e48" data-nova-card data-search="شیک کره گردو شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/f76d042a543a47b7331a.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="10227e14bdc4b3b2" data-nova-card data-search="شیک معجون ترش شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/f23b3186905fc3584955.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک معجون ترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۴۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="شیک بیسکویت شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/0211bf30bb70e0ba.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک بیسکویت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="f85a13793400fd99" data-nova-card data-search="شیک شکلات و توت‌فرنگی شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/c47aba64476bd1dd67aa.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک شکلات و توت‌فرنگی</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="24b94046ad2fd9d3" data-nova-card data-search="شیک معجون شیک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/980c14d887c21b4c5c5c.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شیک معجون</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-5" aria-labelledby="collection-5-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-5-title"><span data-skeleton-text>آیس‌پک</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="06c820f5fd0319a8" data-nova-card data-search="آیس‌پک وانیل آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/f1387a610023b599793a.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک وانیل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">بستنی وانیلی، شیر پاستوریزه پرچرب، خامه فرم گرفته، اسانس، پودر وانیل، اسلایس موز، دراژه، سس شکلات</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2426f002990a807b" data-nova-card data-search="آیس‌پک نسکافه آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/8ecfd1cf81ecceab2e60.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="914d3e452b6526e1" data-nova-card data-search="آیس‌پک کارامل آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/a5d8b2b4b4ed687e590e.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2284deca48334bdd" data-nova-card data-search="آیس‌پک شکلات آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/186cb37fb03c0ed3.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="b7f6cd3821d24ecb" data-nova-card data-search="آیس‌پک موز شکلات آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/0d34adae7fd57c062838.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="ae1407fdc142f4f1" data-nova-card data-search="آیس‌پک دارک آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/03104e2201efd80105ce.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="3b578e3a54c5f677" data-nova-card data-search="آیس‌پک کیت‌کت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/533465f57c77a8fbced9.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="d1dd0b2a316e8b42" data-nova-card data-search="آیس‌پک انبه آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/ce4fcf5c150f879ef36d.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="caefbc1d71e201b1" data-nova-card data-search="آیس‌پک توت‌فرنگی آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/0ee9c9b38d6e5578740a.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="ef72542dd973ea1d" data-nova-card data-search="آیس‌پک شاتوت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/439267b96eb9bd23424c.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک شاتوت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="21491b24a8a2addb" data-nova-card data-search="آیس‌پک نوتلا آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/b58ca013944da3eeb825.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک نوتلا</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۴۲۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="1b7dc19cf1debcf5" data-nova-card data-search="آیس‌پک بادام‌زمینی آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/0bec58916238dac74741.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک بادام‌زمینی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۹۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="eb4eaa4e1d06c9d8" data-nova-card data-search="آیس‌پک وانیل پسته آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/07f73b11c95b8cc16273.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="45469f0f41bc134f" data-nova-card data-search="آیس‌پک کره گردو آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/d803e606270e05a272f9.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="0017c194fac04e5f" data-nova-card data-search="آیس‌پک معجون ترش آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/48c9b8e3cc2199983779.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک معجون ترش</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۳۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-nova-card data-search="آیس‌پک بیسکویت آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/c1f32fd41ad37ce8.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک بیسکویت</span></h3>
+              <p class="nova-product-price"><span data-skeleton-text>قیمت اعلام نشده</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="6e41676cc233a52f" data-nova-card data-search="آیس‌پک معجون آیس‌پک">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/38b72d87b09b1664ffba.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>آیس‌پک معجون</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۳۸۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-6" aria-labelledby="collection-6-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-6-title"><span data-skeleton-text>اسکوپ بستنی</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="f8f4de33fb332960" data-nova-card data-search="انبه اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/1ca7a4212335159b9dab.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>انبه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="5a8af243cdb6c002" data-nova-card data-search="وانیل پسته اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/f3a93092028f782f90d0.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>وانیل پسته</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="4012511eb6fa378a" data-nova-card data-search="معجون اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/73071fae9e647a6e9ae7.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>معجون</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2e0cea8a3e71e742" data-nova-card data-search="شاه‌توت اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/439267b96eb9bd23424c.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شاه‌توت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="2a6da98a6fea7ba3" data-nova-card data-search="کره گردو اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/b948d8b29a600c25437c.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کره گردو</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="97b8cc5f5c271884" data-nova-card data-search="شکلات اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/795ce930aea29b20dd07.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="0c0e82a35c95f594" data-nova-card data-search="موز شکلات اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/db971cfb9d659039c012.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>موز شکلات</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="e88a5487df4a85ac" data-nova-card data-search="توت‌فرنگی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/ebce0c7b9206658d0eb7.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>توت‌فرنگی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="7578ec94cb3e2a88" data-nova-card data-search="زعفرانی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/5a64680c94a077d9.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>زعفرانی</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="40b1d04811cdc3e0" data-nova-card data-search="کیت‌کت اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/6c278a5c0cd0407b8028.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کیت‌کت</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="38ca364733a9bb1e" data-nova-card data-search="کارامل اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/22ea3c785204b4e328dc.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>کارامل</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="6e21b5a148211f7b" data-nova-card data-search="نسکافه اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/7161a9af0b8713486cbe.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>نسکافه</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+              <details class="jam-grid-description"><summary>توضیحات</summary><p class="nova-product-description">120 گرم، بستنی نسکافه، ارائه در بسته بندی بهداشتی</p></details>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="63a475b02c8e6bec" data-nova-card data-search="دارک اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/33bc976a85e317479351.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>دارک</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۱۳۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-volumes data-nova-card data-search="سنتی اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/de9f30d1fc94e9197fc3.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سنتی</span></h3>
+              <p class="nova-product-price"><span>از</span><strong>۱۴۵٬۰۰۰</strong><span>تومان</span><button type="button" class="jam-order-volume-toggle" aria-expanded="false" aria-controls="sizes-4c1201aaef3e03b5">انتخاب اندازه</button></p>
+            </div>
+          <ul class="jam-order-volumes" id="sizes-4c1201aaef3e03b5" hidden><li><span>یک اسکوپ</span><strong>۱۴۵٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="ac3567300c2afa1c" data-option-name="سنتی · یک اسکوپ" data-option-price="145000" aria-label="افزودن سنتی · یک اسکوپ به سبد">افزودن</button></li><li><span>۵۰۰ گرم</span><strong>۴۸۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="93ec74a9bb17a936" data-option-name="سنتی · ۵۰۰ گرم" data-option-price="480000" aria-label="افزودن سنتی · ۵۰۰ گرم به سبد">افزودن</button></li><li><span>یک کیلوگرم</span><strong>۹۸۰٬۰۰۰ تومان</strong><button type="button" class="jam-order-control" data-order-option="e9c2b737e6505a41" data-option-name="سنتی · یک کیلوگرم" data-option-price="980000" aria-label="افزودن سنتی · یک کیلوگرم به سبد">افزودن</button></li></ul></article>
+          <article class="nova-product" data-order-id="22a97319145fd940" data-nova-card data-search="بستنی وانیلی ساده اسکوپ بستنی">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="/standalone/assets/jam-products/38c27485788b8739c847.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>بستنی وانیلی ساده</span></h3>
+            <p class="nova-product-price"><strong data-skeleton-text>۱۴۵٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-7" aria-labelledby="collection-7-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-7-title"><span data-skeleton-text>چغندر و ترکیبات</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="1139bb2fda5ce4ee" data-nova-card data-search="چغندر چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/206c3b6e3795af00.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۶۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="67b23839229fc9c4" data-nova-card data-search="چغندر سیب چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/46d142b20f609dc9.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر سیب</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="1f091f11a3807b3c" data-nova-card data-search="چغندر هویج چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/6ae381ccc620f0a1.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر هویج</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+          <article class="nova-product" data-order-id="6dae15a07764acf9" data-nova-card data-search="چغندر سیب هویج چغندر و ترکیبات">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/2b64be4eba7cd2d8.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>چغندر سیب هویج</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nova-collection" id="collection-8" aria-labelledby="collection-8-title" data-nova-section>
+        <header class="nova-collection-heading">
+          <h2 id="collection-8-title"><span data-skeleton-text>ویژه</span></h2>
+        </header>
+        <div class="nova-product-grid">
+          <article class="nova-product" data-order-id="4861f4461744158f" data-nova-card data-search="سیب لیموترش انار (پاکسازی کبد) ویژه">
+            <div class="nova-product-image">
+              <img data-skeleton-image src="./photos/52bf0a5c98b9c415.webp" alt="" width="768" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="nova-product-copy">
+              <h3><span data-skeleton-text>سیب لیموترش انار (پاکسازی کبد)</span></h3>
+              <p class="nova-product-price"><strong data-skeleton-text>۲۳۰٬۰۰۰</strong><span>تومان</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="nova-empty" id="nova-empty" hidden>
+        <h2>محصولی پیدا نشد.</h2>
+        <p>نام دیگری مثل «موز» یا «شکلات» را جستجو کنید.</p>
+        <button type="button" id="nova-show-all">دیدن همهٔ محصولات</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="nova-footer" id="jam-contact" aria-labelledby="jam-footer-title">
+    <div class="nova-footer-main">
+      <div class="nova-footer-intro">
+        <h2 id="jam-footer-title" lang="en" dir="ltr">Jam</h2>
+        <p>آبمیوه، اسموتی، شیک و بستنی</p>
+      </div>
+      <div class="nova-footer-details">
+        <section>
+          <h3>نشانی</h3>
+          <address>تهران، خیابان ظفر، خیابان نفت شمالی، پلاک ۶۱</address>
+        </section>
+        <section>
+          <h3>ساعت کاری</h3>
+          <p><bdi dir="ltr">۹:۳۰–۲۲:۰۰</bdi></p>
+        </section>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="./menu-descriptions.js?v=hero-menu" defer></script>
+<button class="jam-back-top" type="button" aria-label="بازگشت به بالای صفحه" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="./back-to-top.js" defer></script>
+<div class="jam-order-dock" hidden>
+  <button type="button" class="jam-order-primary" id="jam-cart-open">سبد سفارش <span id="jam-cart-count"></span></button>
+</div>
+<p class="sr-only" id="jam-order-announcement" role="status"></p>
+<dialog class="jam-order-dialog" id="jam-cart" aria-labelledby="jam-cart-title">
+  <header class="jam-order-row">
+    <h2 id="jam-cart-title">سبد سفارش</h2>
+    <button class="jam-order-control" id="jam-cart-close" type="button" aria-label="بستن سبد">×</button>
+  </header>
+  <form id="jam-order-form">
+    <ul class="jam-order-items" id="jam-cart-items"></ul>
+    <p class="jam-order-row"><strong>مبلغ کل</strong><strong id="jam-cart-total"></strong></p>
+    <label for="jam-order-label">نام شما برای ثبت سفارش</label>
+    <input id="jam-order-label" name="label" required maxlength="60" pattern=".*\S.*" autocomplete="name">
+    <div class="jam-order-actions">
+      <button class="jam-order-control" id="jam-order-continue" type="button">ادامهٔ سفارش</button>
+      <button class="jam-order-primary" id="jam-order-submit" type="button" hidden>ثبت سفارش</button>
+    </div>
+  </form>
+  <p id="jam-order-status" role="status"></p>
+</dialog>
+<script src="./order.js?v=photo-grid" defer></script>
+<dialog class="jam-order-dialog" id="jam-grid-sizes" aria-labelledby="jam-grid-sizes-title">
+  <header class="jam-order-row">
+    <h2 id="jam-grid-sizes-title"></h2>
+    <button class="jam-order-control jam-grid-sizes-close" type="button" aria-label="بستن انتخاب اندازه">×</button>
+  </header>
+  <div class="jam-grid-size-list"></div>
+</dialog>
+
+<script>
+  if (!location.hash) location.replace('#collection-2');
+  document.querySelector('#jam-order-submit')?.closest('form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
+
+  document.querySelector('#jam-grid-picker').addEventListener('click', event => {
+    const option = event.target.closest('button[data-columns]');
+    if (!option || !event.isTrusted || option.getAttribute('aria-pressed') === 'true' ||
+        !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.stopPropagation();
+    document.startViewTransition(() => option.click());
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const catalog = document.querySelector('#menu-catalog');
+    const orderControls = '.jam-order-add, .jam-order-volume-toggle';
+
+    function arrangeCardActions() {
+      const threeColumns = catalog.dataset.columns === '3';
+      for (const copy of catalog.querySelectorAll('.nova-product-copy')) {
+        const price = copy.querySelector('.nova-product-price');
+        const actions = copy.querySelector('.jam-preview-card-actions');
+        if (threeColumns && !actions) {
+          const button = price.querySelector(orderControls);
+          const details = copy.querySelector('.jam-grid-description');
+          if (!button && !details) continue;
+
+          const row = document.createElement('div');
+          row.className = 'jam-preview-card-actions';
+          if (details) row.append(details);
+          if (button) row.append(button);
+          price.after(row);
+        } else if (!threeColumns && actions) {
+          const button = actions.querySelector(orderControls);
+          const details = actions.querySelector('.jam-grid-description');
+          if (button) price.append(button);
+          if (details) price.after(details);
+          actions.remove();
+        }
+      }
+    }
+
+    arrangeCardActions();
+    new MutationObserver(arrangeCardActions).observe(catalog, {
+      attributes: true,
+      attributeFilter: ['data-columns'],
+    });
+  });
+</script>
+</body>
+</html>

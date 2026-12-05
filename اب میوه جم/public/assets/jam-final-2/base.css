@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/standalone/assets/fonts/vazirmatn-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #29231e;
+  --muted: #746d65;
+  --paper: #fffaf1;
+  --accent: #ed4e5e;
+  --line: #eee5d8;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
