@@ -58,3 +58,59 @@
 }
 .jam-grid-size-list { margin-block-start: .7rem; }
 #jam-grid-sizes-title { font-size: 1.2rem; }
+
+.nova-catalog:has(.jam-grid-description[open]) {
+  overflow-x: clip;
+}
+
+.jam-grid-description {
+  position: relative;
+}
+
+.jam-grid-description[open] {
+  z-index: 4;
+}
+
+.nova-menu .jam-preview-card-actions > .jam-grid-description[open] {
+  grid-column-end: 2;
+}
+
+.jam-grid-description > .nova-product-description {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  inline-size: min(15rem, calc(100vw - 40px));
+  margin: 0;
+  padding: .65rem .75rem;
+  translate: var(--jam-description-shift, 0px) 0;
+  border: 1px solid var(--nova-line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--nova-paper), white 35%);
+  color: var(--nova-ink);
+  box-shadow: 0 5px 16px #21181226;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.jam-grid-description[data-bubble-above] > .nova-product-description {
+  inset-block: auto calc(100% + 4px);
+}
+
+.jam-grid-description[open] > summary::before {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 1px);
+  inset-inline-start: 12px;
+  width: 7px;
+  height: 7px;
+  content: "";
+  transform: rotate(45deg);
+  border-block-start: 1px solid var(--nova-line);
+  border-inline-end: 1px solid var(--nova-line);
+  background: color-mix(in srgb, var(--nova-paper), white 35%);
+}
+
+.jam-grid-description[data-bubble-above] > summary::before {
+  inset-block: auto calc(100% + 1px);
+  transform: rotate(225deg);
+}

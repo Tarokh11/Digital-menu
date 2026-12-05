@@ -236,3 +236,47 @@ document.querySelectorAll("[data-menu-jump]").forEach((link) => {
     target.scrollIntoView({ behavior: novaMotion(), block: "start" });
   });
 });
+
+const openedDescriptions = () => document.querySelectorAll(".jam-grid-description[open]");
+
+function positionDescription(details) {
+  const bubble = details.querySelector('.nova-product-description');
+  details.style.removeProperty('--jam-description-shift');
+  details.removeAttribute('data-bubble-above');
+  const bounds = bubble.getBoundingClientRect();
+  const gutter = 12;
+  const catalog = details.closest('.nova-catalog').getBoundingClientRect();
+  const shift = Math.max(0, catalog.left + 2 - bounds.left) - Math.max(0, bounds.right - catalog.right + 2);
+  if (shift) details.style.setProperty('--jam-description-shift', `${shift}px`);
+  if (bounds.bottom > innerHeight - gutter && details.getBoundingClientRect().top > bounds.height + gutter) {
+    details.setAttribute('data-bubble-above', '');
+  }
+}
+
+document.addEventListener('toggle', event => {
+  const details = event.target;
+  if (!details.matches('.jam-grid-description[open]')) return;
+
+  for (const other of openedDescriptions()) {
+    if (other !== details) other.open = false;
+  }
+  positionDescription(details);
+}, true);
+
+document.addEventListener('click', event => {
+  for (const details of openedDescriptions()) {
+    if (!details.contains(event.target)) details.open = false;
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  for (const details of openedDescriptions()) {
+    details.open = false;
+    details.querySelector('summary').focus({preventScroll: true});
+  }
+});
+
+window.addEventListener('resize', () => {
+  for (const details of openedDescriptions()) positionDescription(details);
+});
