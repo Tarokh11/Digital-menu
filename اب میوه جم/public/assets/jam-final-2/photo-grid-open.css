@@ -51,7 +51,6 @@
   flex-wrap: wrap;
   margin-block-start: 0;
   padding-block-start: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 .jam-open-grid .nova-catalog:is([data-columns="2"], [data-columns="3"]) :is(.jam-order-add, .jam-order-volume-toggle) {
@@ -67,6 +66,9 @@
 }
 
 .jam-open-grid .nova-catalog:is([data-columns="2"], [data-columns="3"]) .nova-product-price > strong {
+  font-size: .85rem;
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -.025em;
   white-space: nowrap;
 }
 
@@ -143,8 +145,8 @@
 }
 
 .jam-open-grid .nova-catalog[data-columns="3"] .nova-product-price strong {
-  font-size: clamp(.75rem, 3.4vw, .95rem);
-  font-weight: 650;
+  font-size: .78rem;
+  font-weight: 500;
 }
 
 .jam-open-grid .nova-catalog[data-columns="3"] .nova-product-price > span {
