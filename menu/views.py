@@ -1,8 +1,9 @@
+from django.http import Http404
 from django.shortcuts import render
 from django.templatetags.static import static
 
 from menu.tulliana_data import TULLIANA_CATEGORIES, TULLIANA_MENU_DATA
-from menu.portfolio import PROJECTS
+from menu.portfolio import PORTFOLIO_V2, PROJECTS
 
 MENU_DATA = [
     {"name": "سبز", "description": "اسفناج، سیب، کیوی و لیمو", "price": "۱۸۵", "category": "آبمیوه طبیعی", "image": "menu/assets/products/green-apple.png", "badge": "بدون شکر"},
@@ -47,8 +48,62 @@ def home(request):
     return render(request, "pages/home.html", {
         "shop_name": "Tarokh | طراحی و توسعهٔ وب",
         "page_description": "طراحی و توسعهٔ وب با تارخ؛ فروشگاه‌ها و منوها را تجربه کن و برای ساخت پروژهٔ خودت در تماس باش.",
-        "projects": [{**project, "desktop_url": static(project["desktop"]), "mobile_url": static(project["mobile"])} for project in PROJECTS],
+        "projects": [
+            {**project, "desktop_url": static(project["desktop"]), "mobile_url": static(project["mobile"])}
+            for project in [*PROJECTS, PORTFOLIO_V2]
+        ],
     })
+
+
+MENU_LABELS = {
+    "white": ("کافه وایت", "کافه و رستوران"),
+    "vita-blue": ("ویتا آبی", "آبمیوه و اسموتی"),
+    "pizza": ("پیتزا تولیانا", "پیتزا و پاستا"),
+    "vita-local": ("آب میوه ویتا", "آبمیوه و بستنی"),
+    "vita-v1": ("ویتا بری", "منوی تصویری نوشیدنی‌ها"),
+    "vita-v2": ("ویتا ساده", "فهرست نوشیدنی‌ها"),
+    "vita-v3": ("ویتا نعنایی", "نوشیدنی با سبد سفارش"),
+    "vita-classic": ("ویتا کلاسیک", "آبمیوه و بستنی"),
+    "vita-orange": ("ویتا پرتقالی", "آبمیوه با تم تیره"),
+}
+
+
+def digital_menus(request):
+    menus = []
+    for project in PROJECTS:
+        if project["group"] == "menu":
+            name, category = MENU_LABELS.get(project["slug"], (project["name"], project["category"]))
+            menus.append({**project, "name": name, "category": category})
+    last_positions = {"vita-classic": 1, "vita-orange": 2}
+    menus.sort(key=lambda project: last_positions.get(project["slug"], 0))
+    return render(request, "pages/digital_menus.html", {"projects": menus})
+
+
+def home_v2(request, slug=None):
+    projects = {project["slug"]: project for project in PROJECTS}
+    context = {
+        "shop_name": "تارخ | نمونه‌کارهای طراحی و توسعهٔ وب",
+        "page_description": "نمونه‌کارهای تارخ در طراحی فروشگاه، منوی دیجیتال و سایت معرفی با پیش‌نمایش موبایل و دسکتاپ.",
+        "projects": PROJECTS,
+        "featured": [projects[key] for key in ("vita-blue", "hoodie", "nora")],
+    }
+    if slug:
+        if slug not in projects:
+            raise Http404
+        project = projects[slug]
+        sequence = PROJECTS
+        if request.GET.get("group") == project["group"]:
+            sequence = [item for item in PROJECTS if item["group"] == project["group"]]
+        index = sequence.index(project)
+        context.update({
+            "shop_name": f'{project["name"]} | تارخ',
+            "page_description": project["description"],
+            "project": project,
+            "previous": sequence[index - 1],
+            "next": sequence[(index + 1) % len(sequence)],
+            "has_neighbors": len(sequence) > 1,
+        })
+    return render(request, "pages/home_v2.html", context)
 
 
 def menu(request):

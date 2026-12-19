@@ -9,3 +9,6 @@ __pycache__/
 
 # Local deployment credentials
 .deploy-secrets
+
+# Private local VPS backups (real environment values)
+/private-backups/

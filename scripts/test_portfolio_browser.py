@@ -1,5 +1,6 @@
 import json
 import argparse
+from time import monotonic
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -27,13 +28,15 @@ def close_dialog(page):
     page.keyboard.press('Escape')
     page.wait_for_function('!document.querySelector("dialog").open')
 
-def drag(page, locator, delta):
+def drag(page, locator, delta, before_release=None):
     box = locator.bounding_box()
     x, y = box['x'] + box['width'] * .45, box['y'] + box['height'] * .5
     page.mouse.move(x, y)
     page.mouse.down()
     page.mouse.move(x + delta, y - 4, steps=18)
     page.wait_for_timeout(120)
+    if before_release:
+        before_release()
     page.mouse.up()
 
 with sync_playwright() as p:
@@ -52,13 +55,40 @@ with sync_playwright() as p:
     first = page.locator('.project-card').first
     first.hover()
     page.wait_for_timeout(600)
-    record('portal appears on hover', first.locator('.portal').evaluate('e => +getComputedStyle(e).opacity') > .9)
+    record('resting orb appears for a scene in the scroll area', first.locator('.portal').evaluate('e => +getComputedStyle(e).opacity') > .9)
+    record('resting orb is round and visible', first.locator('.portal-orb').evaluate('e=>{const r=e.getBoundingClientRect();return Math.abs(r.width-r.height)<1&&r.width>=44&&+getComputedStyle(e).opacity>.9}'))
+    record('hover keeps the full portal folded', first.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity<.01'))
     record('preview is a 3D layer', first.locator('.preview-lift').evaluate('e => getComputedStyle(e).transform.startsWith("matrix3d")'))
+    ring = first.locator('.portal-ring--outer')
+    record('folded portal rings remain paused', ring.evaluate('e=>getComputedStyle(e).animationPlayState') == 'paused')
     page.screenshot(path=str(OUT / 'final-hover.png'))
 
+    # Focus must not keep a portal open after its scene scrolls past.
+    first.locator('.project-preview').focus()
+    second_row = page.locator('.project-card').nth(3)
+    second_row.evaluate('e=>e.scrollIntoView({block:"start",behavior:"instant"})')
+    page.wait_for_function('!document.querySelector(".project-card").classList.contains("is-in-view")')
+    page.wait_for_timeout(400)
+    record('desktop portal closes after scrolling past even with focus', first.locator('.portal').evaluate('e=>+getComputedStyle(e).opacity<.01'))
+    record('next desktop row opens on scroll', second_row.locator('.portal').evaluate('e=>+getComputedStyle(e).opacity>.9'))
+    first.evaluate('e=>e.scrollIntoView({block:"center",behavior:"instant"})')
+    page.wait_for_timeout(900)
+    record('desktop portal reopens when scrolling back', first.locator('.portal').evaluate('e=>+getComputedStyle(e).opacity>.9'))
+
     # A normal link activation stays in the portfolio until the live-site CTA.
+    # Model a drag-library listener stopping propagation at the preview itself.
+    first.locator('.project-preview').evaluate('e=>e.addEventListener("click",event=>event.stopImmediatePropagation(),{capture:true,once:true})')
+    entry_started = monotonic()
     first.locator('.project-preview').click()
-    wait_dialog(page)
+    page.wait_for_timeout(450)
+    record('click unfolds the full portal and dissolves the orb', first.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity>.9') and first.locator('.portal-orb').evaluate('e=>+getComputedStyle(e).opacity<.01'))
+    record('opened portal rings rotate', ring.evaluate('e=>getComputedStyle(e).animationPlayState') == 'running')
+    record('click starts the portal fall before showing the introduction', not page.locator('dialog').evaluate('e=>e.open') and first.get_attribute('aria-busy') == 'true' and first.locator('.project-drag').evaluate('e=>+getComputedStyle(e).opacity>.1&&gsap.getProperty(e,"x")>1'))
+    record('intercepted click does not open the live site', len(context.pages) == 1 and '#project-' not in page.url)
+    page.screenshot(path=str(OUT / 'final-portal-entry.png'))
+    page.wait_for_function('document.querySelector("dialog").open')
+    record('desktop portal entry is halved to about 1.6 seconds', 1.4 <= monotonic() - entry_started < 3)
+    page.wait_for_timeout(600)
     record('image click opens introduction', page.locator('#reveal-title').inner_text() == 'فروشگاه نورا')
     page.wait_for_function('["reveal-desktop-image","reveal-mobile-image"].every(id=>{let i=document.getElementById(id);return i.complete&&i.naturalWidth>0})')
     record('both real screenshots load', True)
@@ -71,20 +101,33 @@ with sync_playwright() as p:
     close_dialog(page)
     record('escape restores focus to project preview', first.locator('.project-preview').evaluate('e=>e===document.activeElement'))
     page.wait_for_timeout(550)
-    drag(page, first.locator('.project-preview'), -30)
+    drag(page, first.locator('.project-preview'), 25, lambda: record('rightward drag starts unfolding the portal before release', 'is-portal-opening' in first.get_attribute('class')))
     page.wait_for_timeout(650)
     record('cancelled drag resets without navigating', not page.locator('dialog').evaluate('e=>e.open'))
     record('cancelled drag returns image position', first.locator('.project-drag').evaluate('e=>Math.abs(gsap.getProperty(e,"x"))<1'))
+    record('cancelled drag folds the portal back into its orb', first.locator('.portal-orb').evaluate('e=>+getComputedStyle(e).opacity>.9') and first.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity<.01'))
     drag(page, first.locator('.project-preview'), 130)
     wait_dialog(page)
     record('rightward drag enters the portal', page.locator('#reveal-title').inner_text() == 'فروشگاه نورا')
     close_dialog(page)
+    page.wait_for_timeout(750)
+    first.locator('.project-open').click()
+    record('arrow button also starts the portal animation', first.get_attribute('aria-busy') == 'true' and not page.locator('dialog').evaluate('e=>e.open'))
+    wait_dialog(page)
+    close_dialog(page)
+    page.wait_for_timeout(500)
+    first.locator('.portal-orb').click()
+    record('orb itself is clickable and starts portal entry', first.get_attribute('aria-busy') == 'true')
+    wait_dialog(page)
+    close_dialog(page)
+    page.wait_for_timeout(500)
+    record('closing the introduction restores the resting orb', first.locator('.portal-orb').evaluate('e=>+getComputedStyle(e).opacity>.9') and first.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity<.01'))
 
     page.locator('.page-next').click()
     record('second gallery page has six projects', page.locator('.project-card:visible').count() == 6)
     page.locator('.page-next').click()
-    record('third gallery page has the four remaining projects', page.locator('.project-card:visible').count() == 4)
-    for group, count in [('shop',3),('food',4),('guide',1),('menu',6)]:
+    record('third gallery page has the six remaining projects', page.locator('.project-card:visible').count() == 6)
+    for group, count in [('shop',5),('food',4),('guide',1),('menu',6)]:
         page.locator(f'[data-filter="{group}"]').click()
         record(f'{group} filter applies', page.locator('.project-card:visible').count() == count)
     page.locator('.page-next').click()
@@ -120,11 +163,35 @@ with sync_playwright() as p:
     mobile = mobile_context.new_page()
     mobile.on('pageerror', lambda error: ERRORS.append(str(error)))
     mobile.goto(BASE, wait_until='networkidle')
-    mobile.wait_for_timeout(800)
+    mobile.wait_for_timeout(1300)
+    mobile_card = mobile.locator('.project-card').first
+    mobile_portal = mobile_card.locator('.portal')
+    record('mobile orb appears in the scroll area', mobile_portal.evaluate('e=>+getComputedStyle(e).opacity>.9'))
+    second_mobile = mobile.locator('.project-card').nth(1)
+    record('mobile portals outside the scroll area stay closed', second_mobile.locator('.portal').evaluate('e=>+getComputedStyle(e).opacity<.01'))
+    record('mobile resting orb is round and clear of the preview', mobile_card.evaluate('e=>{const p=e.querySelector(".portal-orb").getBoundingClientRect(),image=e.querySelector(".project-preview").getBoundingClientRect();return p.width>=44&&Math.abs(p.width-p.height)<1&&p.left>image.right}'))
+    record('mobile portal stays folded before interaction', mobile_card.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity<.01'))
     mobile.screenshot(path=str(OUT/'final-mobile.png'), full_page=True)
     first_mobile = mobile.locator('.project-preview').first
+    first_mobile.focus()
+    second_mobile.evaluate('e=>e.scrollIntoView({block:"start",behavior:"instant"})')
+    mobile.wait_for_function('!document.querySelector(".project-card").classList.contains("is-in-view")')
+    mobile.wait_for_timeout(450)
+    record('mobile portal closes after scrolling past despite focus', mobile_portal.evaluate('e=>+getComputedStyle(e).opacity<.01'))
+    record('next mobile portal opens on scroll', second_mobile.locator('.portal').evaluate('e=>+getComputedStyle(e).opacity>.9'))
+    record('passed mobile portal pauses its rings', mobile_card.locator('.portal-ring--outer').evaluate('e=>getComputedStyle(e).animationPlayState') == 'paused')
+    mobile_card.evaluate('e=>e.scrollIntoView({block:"center",behavior:"instant"})')
+    mobile.wait_for_timeout(900)
+    record('mobile portal reopens when scrolling back', mobile_portal.evaluate('e=>+getComputedStyle(e).opacity>.9'))
+    mobile_entry_started = monotonic()
     first_mobile.tap()
-    wait_dialog(mobile)
+    mobile.wait_for_timeout(1250)
+    record('mobile tap unfolds the portal and dissolves the orb', mobile_card.locator('.portal-vortex').evaluate('e=>+getComputedStyle(e).opacity>.9') and mobile_card.locator('.portal-orb').evaluate('e=>+getComputedStyle(e).opacity<.01'))
+    record('mobile tap plays the portal fall before opening the introduction', not mobile.locator('dialog').evaluate('e=>e.open') and mobile_card.locator('.project-drag').evaluate('e=>+getComputedStyle(e).opacity>.1&&gsap.getProperty(e,"x")>1'))
+    record('mobile tap does not open a live-site tab', len(mobile_context.pages) == 1)
+    mobile.wait_for_function('document.querySelector("dialog").open')
+    record('mobile portal entry is halved to about 2.5 seconds', 2.3 <= monotonic() - mobile_entry_started < 4.5)
+    mobile.wait_for_timeout(600)
     record('touch tap opens project introduction', mobile.locator('dialog').evaluate('e=>e.open'))
     mobile.screenshot(path=str(OUT/'final-mobile-reveal.png'))
     mobile.locator('.reveal-close').tap()
@@ -166,8 +233,8 @@ with sync_playwright() as p:
     fallback_context = browser.new_context(java_script_enabled=False)
     fallback = fallback_context.new_page()
     fallback.goto(BASE,wait_until='networkidle')
-    record('without JavaScript all sixteen live links remain visible', fallback.locator('.project-preview:visible').count() == 16)
-    record('without JavaScript enhancement-only controls are hidden', fallback.locator('.project-open:visible').count() == 0 and fallback.locator('.gallery-toolbar:visible').count() == 0)
+    record('without JavaScript all twenty live links remain visible', fallback.locator('.project-preview:visible').count() == 20)
+    record('without JavaScript enhancement-only controls are hidden', fallback.locator('.project-open:visible').count() == 0 and fallback.locator('.portal-orb:visible').count() == 0 and fallback.locator('.gallery-toolbar:visible').count() == 0)
     record('no browser JavaScript errors', not ERRORS)
     (OUT/'browser-report.json').write_text(json.dumps({'passed':len(RESULTS),'checks':RESULTS,'js_errors':ERRORS},ensure_ascii=False,indent=2))
     print('COMPLETE',len(RESULTS),'checks',flush=True)

@@ -16,13 +16,14 @@
   const overlay = document.querySelector(".portal-transition");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const touchLayout = matchMedia("(max-width: 850px), (hover: none), (pointer: coarse)");
   const gsap = window.gsap;
   const Draggable = window.Draggable;
   const number = new Intl.NumberFormat("fa-IR");
   const pageSize = 6;
   document.querySelector(".gallery-toolbar").hidden = false;
   document.querySelector(".touch-hint").hidden = false;
-  document.querySelectorAll(".project-open").forEach((button) => {
+  document.querySelectorAll(".project-open, .portal-orb").forEach((button) => {
     button.hidden = false;
   });
   const drags = new Map();
@@ -35,6 +36,24 @@
   let returnHash = "";
   let suppressClickUntil = 0;
   let openingTimeline = null;
+
+  // Reveal resting orbs only as their scenes pass through the reading area.
+  let portalObserver;
+  const observePortals = () => {
+    if (portalObserver) portalObserver.disconnect();
+    // Percentage root margins use viewport width, so use pixels for height.
+    const inset = Math.round(document.documentElement.clientHeight * 0.18);
+    portalObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          target.closest(".project-card").classList.toggle("is-in-view", isIntersecting);
+        });
+      },
+      { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 },
+    );
+    cards.forEach((card) => portalObserver.observe(card.querySelector(".project-space")));
+  };
+  observePortals();
 
   const activate = (card) => {
     if (busy || dialog.open || (dragging && dragging !== card)) return;
@@ -58,8 +77,8 @@
   };
 
   const resetDrag = (card, immediate = false) => {
-    card.classList.remove("is-dragging", "is-portal-ready");
-    card.querySelector(".portal-label").textContent = "ورود";
+    card.classList.remove("is-dragging", "is-portal-ready", "is-portal-opening");
+    card.querySelector(".portal-label").textContent = "";
     const drag = drags.get(card);
     if (gsap) {
       const layer = card.querySelector(".project-drag");
@@ -94,6 +113,7 @@
     const visible = new Set(filtered.slice(start, start + pageSize));
     cards.forEach((card) => {
       card.hidden = !visible.has(card);
+      if (card.hidden) card.classList.remove("is-in-view");
     });
     pager.hidden = filtered.length <= pageSize;
     prev.disabled = pageIndex === 0;
@@ -198,6 +218,7 @@
     returnHash = location.hash.startsWith("#project-") ? "" : location.hash;
     populate(project);
     card.setAttribute("aria-busy", "true");
+    card.classList.add("is-entering");
 
     const show = () => {
       document.body.classList.add("reveal-is-open");
@@ -208,9 +229,10 @@
         "",
         `${location.pathname}${location.search}#project-${project.slug}`,
       );
+      if (gsap) gsap.set(card.querySelector(".portal"), { clearProps: "transform" });
       card.removeAttribute("aria-busy");
       resetDrag(card, true);
-      card.classList.remove("is-active");
+      card.classList.remove("is-active", "is-entering");
       active = null;
       busy = false;
       if (gsap && !reduced.matches && animate) {
@@ -261,6 +283,8 @@
         openingTimeline = null;
       },
     });
+    // Keep the fall readable while halving the previous entry duration.
+    openingTimeline.timeScale(1 / (touchLayout.matches ? 3.2 : 2));
     openingTimeline
       .to(layer, {
         x: x + dx * 0.58,
@@ -268,9 +292,9 @@
         scaleX: 1.15,
         scaleY: 0.83,
         rotationY: 23,
-        duration: 0.22,
+        duration: 0.16,
         ease: "power2.in",
-      })
+      }, 0.12)
       .to(layer, {
         x: x + dx,
         y: y + dy,
@@ -279,7 +303,7 @@
         rotationY: 80,
         rotationZ: -7,
         opacity: 0,
-        duration: 0.3,
+        duration: 0.24,
         ease: "power3.in",
       })
       .to(portal, { scale: 1.22, duration: 0.3, ease: "power2.out" }, 0.17)
@@ -346,18 +370,20 @@
       opener.focus({ preventScroll: true });
   });
 
+  // Run before Draggable's capture listener so native and synthetic clicks
+  // cannot follow the fallback live-site link instead of entering the portal.
+  grid.addEventListener("click", (event) => {
+    const trigger = event.target.closest(".project-preview, .project-open, .portal-orb");
+    if (!trigger || !grid.contains(trigger)) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (Date.now() >= suppressClickUntil)
+      reveal(trigger.closest(".project-card"));
+  }, { capture: true });
+
   if (gsap && Draggable) gsap.registerPlugin(Draggable);
   cards.forEach((card) => {
     const preview = card.querySelector(".project-preview");
-    preview.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-        return;
-      event.preventDefault();
-      if (Date.now() >= suppressClickUntil) reveal(card);
-    });
-    card
-      .querySelector(".project-open")
-      .addEventListener("click", () => reveal(card));
     card.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "touch") activate(card);
     });
@@ -427,6 +453,7 @@
           rotationZ: reduced.matches ? 0 : -progress * 2,
           force3D: true,
         });
+        card.classList.toggle("is-portal-opening", this.x > 7);
         card.classList.toggle("is-portal-ready", progress > 0.75);
         card.querySelector(".portal-label").textContent =
           progress > 0.75 ? "رها کن" : "به سمت پورتال";
@@ -450,6 +477,7 @@
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      observePortals();
       drags.forEach((drag, card) =>
         drag.applyBounds({ minX: -40, maxX: card.clientWidth * 0.7 }),
       );
@@ -468,7 +496,7 @@
   render();
   openHash();
   if (gsap && !reduced.matches && !dialog.open) {
-    gsap.from(".studio-intro", {
+    gsap.from(".intro-note", {
       opacity: 0,
       y: 12,
       duration: 0.65,

@@ -1,0 +1,100 @@
+{% extends "layouts/base_v2.html" %}
+{% load static %}
+{% block theme_color %}#f7faf8{% endblock %}
+{% block body_class %}juice-menu vita{% endblock %}
+{% block body_attributes %}data-menu-theme="mint" id="top"{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'menu/themes-v2.css' %}">
+<link rel="stylesheet" href="{% static 'menu/menu-v3.css' %}">
+{% endblock %}
+{% block content %}
+<main class="catalog">
+  <header class="menu-hero-nav">
+    {% include "menu/theme_picker.html" %}
+    <a class="menu-hero-brand" href="{% url 'home' %}" aria-label="صفحه اصلی ویتا">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 12 13 3 23 2c0 10-3 15-11 18ZM9 20C3 19 1 14 1 8c6 1 9 5 8 12Z"/></svg>VITA
+    </a>
+    <button class="menu-hero-icon basket" aria-label="سبد انتخاب‌ها" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></svg>
+      <span hidden></span>
+    </button>
+  </header>
+  <div class="intro">
+    <img alt="" src="{% static 'menu/assets/cutouts-v2/orange.png' %}">
+    <h1>میوه‌های تازه<br>حال خوب واقعی</h1>
+    <img alt="" src="{% static 'menu/assets/cutouts-v2/strawberry.png' %}">
+  </div>
+  <form id="menu-search" role="search" class="finder">
+    <button aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    <input type="search" aria-label="جستجو در منو" placeholder="اسم یا ترکیبات رو جستجو کن…" autocomplete="off">
+  </form>
+  <nav class="tabs" aria-label="دسته‌بندی منو">
+    <button aria-pressed="true" data-group="">همه</button>
+    {% for group in menu_groups %}<button aria-pressed="false" data-group="{{ group.name }}">{{ group.name }}</button>{% endfor %}
+  </nav>
+
+  {% for group in menu_groups %}
+  <section class="collection" data-name="{{ group.name }}" aria-labelledby="group-{{ forloop.counter }}">
+    <header>
+      <h2 id="group-{{ forloop.counter }}">{{ group.name }}</h2>
+      <small>{{ group.items|length }} طعم</small>
+      <div class="arrows">
+        <button aria-label="طعم قبلی" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button aria-label="طعم بعدی" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      </div>
+    </header>
+    {% with first=group.items.0 %}
+    <article aria-live="polite">
+      <div class="details">
+        <div class="title-row">
+          <h3>{{ first.name }}</h3>
+          <span {% if not first.badge %}hidden{% endif %}>{{ first.badge }}</span>
+        </div>
+        <p>{{ first.description }}</p>
+        <div class="cost"><strong>{{ first.price }}</strong> هزار تومان</div>
+        <button class="add">افزودن به سبد</button>
+      </div>
+      <div class="drink">
+        <img {% if first.photo %}class="photo"{% endif %} src="{% static first.image %}" alt="" {% if not forloop.first %}loading="lazy"{% endif %}>
+      </div>
+    </article>
+    {% endwith %}
+    <div class="flavors">
+      {% for item in group.items %}
+      <button aria-pressed="{{ forloop.first|yesno:'true,false' }}" data-name="{{ item.name }}"
+              data-description="{{ item.description }}" data-badge="{{ item.badge|default:'' }}" data-price="{{ item.price }}">
+        <img {% if item.photo %}class="photo"{% endif %} src="{% static item.image %}" alt="" loading="lazy">
+        <b>{{ item.name }}</b><small>{{ item.price }} هزار تومان</small>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <div class="empty" hidden role="status">طعمی پیدا نشد. <button>نمایش همه</button></div>
+</main>
+<footer class="vita-footer">
+  <div class="vita-footer-inner">
+    <div>
+      <strong class="vita-footer-brand" lang="en" dir="ltr">VITA</strong>
+      <p>منوی آبمیوه و نوشیدنی ویتا</p>
+    </div>
+    <nav aria-label="پیوندهای پایین منو">
+      <a href="#menu-search">جست‌وجو در منو</a>
+      <a href="{% url 'home' %}#work">فهرست پروژه‌ها</a>
+      <a href="#top">بازگشت به بالا</a>
+    </nav>
+  </div>
+</footer>
+<a class="return" href="#top" hidden aria-label="بازگشت به بالا">بالا</a>
+<button class="summary" hidden aria-haspopup="dialog"></button>
+<dialog aria-labelledby="basket-title">
+  <header><h2 id="basket-title">سبد انتخاب‌ها</h2><button aria-label="بستن">×</button></header>
+  <div class="lines"></div>
+  <p class="total" aria-live="polite"></p>
+  <p class="hint">برای سفارش، این فهرست را به صندوق‌دار نشان دهید.</p>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'menu/theme-picker.js' %}" defer></script>
+<script src="{% static 'menu/menu-v3.js' %}" defer></script>
+{% endblock %}

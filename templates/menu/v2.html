@@ -9,32 +9,7 @@
     <div class="menu-hero">
       <header class="menu-hero-nav">
         {% if menu_theme == "juice-menu" %}
-        <details class="menu-settings" id="menu-settings">
-          <summary class="menu-hero-icon" aria-label="تنظیمات منو">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-          </summary>
-          <div class="menu-settings-panel">
-            <p class="theme-heading" id="theme-heading">رنگ منو</p>
-            <div class="theme-options" role="group" aria-labelledby="theme-heading">
-              <button type="button" class="theme-option" data-theme="mint" aria-pressed="true">
-                <span class="theme-preview" aria-hidden="true"></span><span>سبز نعنایی<small>سبز آرام و سفید</small></span>
-                <svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
-              </button>
-              <button type="button" class="theme-option" data-theme="citrus" aria-pressed="false">
-                <span class="theme-preview" aria-hidden="true"></span><span>پرتقالی گرم<small>نارنجی و کرم</small></span>
-                <svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
-              </button>
-              <button type="button" class="theme-option" data-theme="berry" aria-pressed="false">
-                <span class="theme-preview" aria-hidden="true"></span><span>توت و یاس<small>آلویی و صورتی روشن</small></span>
-                <svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
-              </button>
-              <button type="button" class="theme-option" data-theme="midnight" aria-pressed="false">
-                <span class="theme-preview" aria-hidden="true"></span><span>شب آبی<small>سرمه‌ای و طلایی</small></span>
-                <svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
-              </button>
-            </div>
-          </div>
-        </details>
+        {% include "menu/theme_picker.html" %}
         {% else %}
         <a class="menu-hero-icon" href="{% url other_menu_url %}" aria-label="{{ other_menu_label }}" title="{{ other_menu_label }}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -162,4 +137,4 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6M12 9v9" /></svg>
 </button>
 {% endblock %}
-{% block scripts %}<script src="{% static 'menu/menu-v2.js' %}?v=scroll-5" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'menu/theme-picker.js' %}" defer></script><script src="{% static 'menu/menu-v2.js' %}?v=6" defer></script>{% endblock %}

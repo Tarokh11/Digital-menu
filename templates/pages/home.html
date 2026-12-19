@@ -12,8 +12,8 @@
 {% endblock %}
 {% block content %}
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
-  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z"/><path d="M8 7.5c-.8.6-.8 2 .2 3.6 1 1.7 2.6 3.2 4.8 4 .9.3 2 .2 2.6-.5l.6-1-2.6-1.3-.9 1c-1.6-.7-2.8-1.8-3.5-3.2l.8-.9L8.8 7Z"/></symbol>
@@ -24,16 +24,16 @@
 <div class="site-shell" id="top">
   <header class="studio-header">
     <a class="studio-brand" href="#top" aria-label="تارخ، صفحهٔ اصلی" dir="ltr"><span class="brand-mark" aria-hidden="true"><i></i></span><span>tarokh<span class="brand-period">.</span></span></a>
-    <nav class="studio-nav" aria-label="ناوبری اصلی"><a class="is-current" href="#work">پروژه‌ها</a><a href="#start-project">شروع همکاری <svg class="icon"><use href="#i-external"/></svg></a></nav>
+    <nav class="studio-nav" aria-label="ناوبری اصلی"><a class="is-current" href="#work">پروژه‌ها</a><a href="{% url 'digital_menus' %}">منوهای دیجیتال</a><a href="#start-project">شروع همکاری </a></nav>
     <span class="studio-caption">طراحی و توسعهٔ وب</span>
   </header>
   <main>
     <section class="studio-intro" aria-labelledby="intro-title">
-      <div class="intro-copy"><h1 id="intro-title"><span data-skeleton-text>ایده‌ات را<br>قابل تجربه کن.</span></h1></div>
-      <div class="intro-note"><span class="intro-orbit" aria-hidden="true"><i></i></span><p><span data-skeleton-text>هر پروژه، یک دنیای مستقل.<br>واردش شو؛ جزئیاتش را از نزدیک ببین.</span></p><a href="#start-project"><span data-skeleton-text>دنیای بعدی می‌تواند برای تو باشد</span> <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="intro-copy"><h1 id="intro-title"><span class="intro-title-text"><span data-skeleton-text>ایده‌ات را قابل تجربه کن.</span></span></h1></div>
+      <div class="intro-note"><span class="intro-orbit" aria-hidden="true"><i></i></span><p><span data-skeleton-text>هر پروژه، یک دنیای مستقل.<br>واردش شو؛ جزئیاتش را از نزدیک ببین.</span></p><a href="#start-project"><span data-skeleton-text>دنیای بعدی می‌تواند برای تو باشد</span></a></div>
     </section>
     <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="work-heading"><div><h2 id="work-title"><span data-skeleton-text>درگاه تجربه‌ها</span></h2><p><span data-skeleton-text>فروشگاه‌ها و منوها؛ طراحی‌شده برای دیده‌شدن و استفاده‌شدن.</span></p></div><span class="project-count" data-skeleton-box><b>۱۶</b> تجربهٔ قابل مشاهده</span></div>
+      <div class="work-heading"><div><h2 id="work-title"><span data-skeleton-text>درگاه تجربه‌ها</span></h2><p><span data-skeleton-text>فروشگاه‌ها و منوها؛ طراحی‌شده برای دیده‌شدن و استفاده‌شدن.</span></p></div><span class="project-count" data-skeleton-box><b>{{ projects|length }}</b> تجربهٔ قابل مشاهده</span></div>
       <div class="gallery-toolbar" hidden>
         <div class="project-filters" role="group" aria-label="نوع پروژه">
           <button type="button" data-filter="all" aria-pressed="true">همهٔ پروژه‌ها</button>
@@ -49,18 +49,18 @@
         {% for project in projects %}
         <article class="destination-card project-card" data-project="{{ project.slug }}" data-group="{{ project.group }}" style="--project-color:{{ project.color }}" aria-labelledby="title-{{ project.slug }}">
           <div class="project-space">
-            <div class="chamber" aria-hidden="true"><span class="chamber-back"></span><span class="chamber-floor"></span><span class="chamber-wall"></span><span class="chamber-line"></span></div>
-            <div class="portal" data-skeleton-detail aria-hidden="true"><span class="portal-halo"></span><span class="portal-ring portal-ring--outer"></span><span class="portal-ring portal-ring--inner"></span><span class="portal-core"></span><span class="portal-spark"></span><span class="portal-label">ورود</span></div>
-            <div class="preview-lift"><div class="project-drag">
+            <div class="scene-layer scene-layer--chamber" aria-hidden="true"><div class="chamber"><span class="chamber-back"></span><span class="chamber-floor"></span><span class="chamber-ceiling"></span><span class="chamber-wall"></span><span class="chamber-wall chamber-wall--left"></span><span class="chamber-line"></span></div></div>
+            <div class="scene-layer scene-layer--preview"><div class="preview-lift"><div class="project-drag">
               <a class="project-preview" href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label="معرفی {{ project.name }}">
                 <span class="preview-chrome" aria-hidden="true"><i></i><i></i><i></i><span data-skeleton-text>{{ project.category }}</span></span>
-                <img src="{{ project.desktop_url }}" data-skeleton-image alt="نمای دسکتاپ {{ project.name }}" width="1365" height="900" {% if forloop.counter > 3 %}loading="lazy"{% else %}fetchpriority="high"{% endif %} draggable="false">
+                <img data-skeleton-image src="{{ project.desktop_url }}" alt="نمای دسکتاپ {{ project.name }}" width="1365" height="900" {% if forloop.counter > 3 %}loading="lazy"{% else %}fetchpriority="high"{% endif %} draggable="false">
                 <span class="preview-shine" aria-hidden="true"></span>
               </a>
-            </div></div>
+            </div></div></div>
+            <div class="scene-layer scene-layer--portal" data-skeleton-detail><div class="portal"><button class="portal-orb" type="button" aria-label="باز کردن پورتال {{ project.name }}" aria-haspopup="dialog" hidden></button><span class="portal-vortex" aria-hidden="true"><span class="portal-halo"></span><span class="portal-core"></span><span class="portal-ring portal-ring--outer"></span><span class="portal-ring portal-ring--inner"></span><span class="portal-spark"></span></span><span class="portal-label" aria-hidden="true"></span></div></div>
             <span class="chamber-caption" data-skeleton-detail aria-hidden="true">یک دنیای تازه، همین‌جا</span>
           </div>
-          <div class="project-meta"><div class="project-name"><span class="project-type" data-skeleton-text>{{ project.category }}</span><h3 id="title-{{ project.slug }}"><span data-skeleton-text>{{ project.name }}</span></h3></div><button class="project-open" type="button" data-open-project="{{ project.slug }}" aria-label="معرفی {{ project.name }}" aria-haspopup="dialog" hidden><svg class="icon"><use href="#i-external"/></svg></button></div>
+          <div class="project-meta"><div class="project-name"><span class="project-type" data-skeleton-text>{{ project.category }}</span><h3 id="title-{{ project.slug }}"><span data-skeleton-text>{{ project.name }}</span></h3></div><button class="project-open" type="button" data-open-project="{{ project.slug }}" aria-label="معرفی {{ project.name }}" aria-haspopup="dialog" hidden><svg class="icon"><use href="#i-plus"/></svg></button></div>
         </article>
         {% endfor %}
       </div>
@@ -69,18 +69,18 @@
     </section>
     <section class="collaboration" id="start-project" aria-labelledby="contact-title">
       <div class="contact-art" data-skeleton-box aria-hidden="true"><span></span><i></i><b></b></div>
-      <div class="contact-copy"><p><span data-skeleton-text>پروژهٔ بعدی، داستان تو.</span></p><h2 id="contact-title"><span data-skeleton-text>از ایده‌ات بگو.<br>با هم به آن شکل می‌دهیم.</span></h2><p class="contact-description"><span data-skeleton-text>یک فروشگاه، یک منوی دیجیتال یا سایتی برای معرفی کارت؛ از همین گفت‌وگو شروع کنیم.</span></p><div class="contact-actions"><a class="button button-primary" href="https://wa.me/989194131050?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%DB%8C%DA%A9%20%D9%BE%D8%B1%D9%88%DA%98%D9%87%20%D8%AF%D8%B1%20%D8%AA%D9%85%D8%A7%D8%B3%D9%85." target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"/></svg>شروع گفت‌وگو در واتس‌اپ<svg class="icon"><use href="#i-external"/></svg></a><a class="contact-email" href="mailto:tarokhh101@gmail.com"><svg class="icon"><use href="#i-mail"/></svg><span dir="ltr">tarokhh101@gmail.com</span></a></div></div>
+      <div class="contact-copy"><p><span data-skeleton-text>پروژهٔ بعدی، داستان تو.</span></p><h2 id="contact-title"><span data-skeleton-text>از ایده‌ات بگو.<br>با هم به آن شکل می‌دهیم.</span></h2><p class="contact-description"><span data-skeleton-text>یک فروشگاه، یک منوی دیجیتال یا سایتی برای معرفی کارت؛ از همین گفت‌وگو شروع کنیم.</span></p><div class="contact-actions"><a class="button button-primary" href="https://wa.me/989194131050?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%DB%8C%DA%A9%20%D9%BE%D8%B1%D9%88%DA%98%D9%87%20%D8%AF%D8%B1%20%D8%AA%D9%85%D8%A7%D8%B3%D9%85." target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"/></svg>شروع گفت‌وگو در واتس‌اپ</a><a class="contact-email" href="mailto:tarokhh101@gmail.com"><svg class="icon"><use href="#i-mail"/></svg><span dir="ltr">tarokhh101@gmail.com</span></a></div></div>
     </section>
   </main>
-  <footer class="studio-footer"><a href="#top" class="footer-signature" dir="ltr">tarokh.</a><span>طراحی با جزئیات. ساخته‌شده برای تجربه.</span><a href="#top">بازگشت به بالا <svg class="icon"><use href="#i-arrow"/></svg></a></footer>
+  <footer class="studio-footer"><a href="#top" class="footer-signature" dir="ltr">tarokh.</a><span>طراحی با جزئیات. ساخته‌شده برای تجربه.</span><a href="#top">بازگشت به بالا</a></footer>
 </div>
 <div class="portal-transition" aria-hidden="true"><span></span></div>
 <dialog id="project-reveal" class="project-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-description">
   <div class="reveal-shell">
     <header class="reveal-header"><button class="reveal-close" type="button"><svg class="icon"><use href="#i-close"/></svg><span>بازگشت به پروژه‌ها</span></button><a class="reveal-brand" href="#top" dir="ltr" tabindex="-1">tarokh.</a></header>
     <div class="reveal-layout">
-      <div class="reveal-copy"><span id="reveal-category" class="reveal-category"></span><h2 id="reveal-title"></h2><p id="reveal-description"></p><ul id="reveal-features"></ul><div class="reveal-actions"><a id="reveal-live" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer">مشاهدهٔ نسخهٔ زنده<svg class="icon"><use href="#i-external"/></svg></a><a id="reveal-commission" class="button button-quiet" href="https://wa.me/989194131050" target="_blank" rel="noopener noreferrer">برای من هم بساز<svg class="icon"><use href="#i-whatsapp"/></svg></a></div><p class="reveal-note">نسخهٔ زنده در یک صفحهٔ جدید باز می‌شود.</p></div>
-      <div class="reveal-gallery"><figure class="reveal-desktop"><div class="browser-bar" aria-hidden="true"><span><i></i><i></i><i></i></span><b id="reveal-domain"></b><svg class="icon"><use href="#i-external"/></svg></div><img id="reveal-desktop-image" data-skeleton-image alt="" width="1365" height="900"><figcaption>نمای دسکتاپ</figcaption></figure><figure class="reveal-mobile"><div class="phone-camera" aria-hidden="true"></div><img id="reveal-mobile-image" data-skeleton-image alt="" width="390" height="844"><figcaption>نمای موبایل</figcaption></figure><span class="reveal-orbit" aria-hidden="true"></span></div>
+      <div class="reveal-copy"><span id="reveal-category" class="reveal-category"></span><h2 id="reveal-title"></h2><p id="reveal-description"></p><ul id="reveal-features"></ul><div class="reveal-actions"><a id="reveal-live" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer">مشاهدهٔ نسخهٔ زنده</a><a id="reveal-commission" class="button button-quiet" href="https://wa.me/989194131050" target="_blank" rel="noopener noreferrer">برای من هم بساز<svg class="icon"><use href="#i-whatsapp"/></svg></a></div><p class="reveal-note">نسخهٔ زنده در یک صفحهٔ جدید باز می‌شود.</p></div>
+      <div class="reveal-gallery"><figure class="reveal-desktop"><div class="browser-bar" aria-hidden="true"><span><i></i><i></i><i></i></span><b id="reveal-domain"></b></div><img data-skeleton-image id="reveal-desktop-image" alt="" width="1365" height="900"><figcaption>نمای دسکتاپ</figcaption></figure><figure class="reveal-mobile"><div class="phone-camera" aria-hidden="true"></div><img data-skeleton-image id="reveal-mobile-image" alt="" width="390" height="844"><figcaption>نمای موبایل</figcaption></figure><span class="reveal-orbit" aria-hidden="true"></span></div>
     </div>
     <footer class="reveal-footer"><span>دیدن خوب است. تجربه‌کردن، بهتر.</span><a href="mailto:tarokhh101@gmail.com">دربارهٔ پروژهٔ خودت بنویس <svg class="icon"><use href="#i-mail"/></svg></a></footer>
   </div>

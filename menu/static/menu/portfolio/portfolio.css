@@ -184,28 +184,63 @@ button:disabled {
 }
 .studio-intro {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 50px;
-  padding: 67px 0 60px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+  align-items: start;
+  gap: clamp(26px, 4vw, 56px);
+  padding: 42px 0 40px;
+}
+.intro-copy {
+  min-width: 0;
+  container-type: inline-size;
+  text-align: start;
 }
 .intro-copy h1 {
   margin: 0;
-  font-size: clamp(46px, 5.6vw, 78px);
+  font-size: clamp(24px, 9.5cqi, 54px);
   font-weight: 850;
-  line-height: 1.4;
-  letter-spacing: -2.6px;
+  line-height: 1.6;
+  letter-spacing: -1.2px;
+  white-space: nowrap;
+}
+.intro-title-text {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  transform-origin: right center;
+}
+@keyframes headline-arrive {
+  from {
+    clip-path: inset(-20% 0 -20% 100%);
+    transform: translate3d(18px, 0, 0);
+    filter: blur(7px);
+    opacity: 0.25;
+  }
+  65% {
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-title-text {
+    animation: headline-arrive 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
 }
 .intro-note {
   justify-self: start;
   max-width: 320px;
-  padding-top: 20px;
+  padding-top: 0;
 }
 .intro-note p {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 2;
   color: #c2c8da;
-  margin: 22px 0 15px;
+  margin: 12px 0 10px;
 }
 .intro-note > a {
   display: flex;
@@ -347,56 +382,109 @@ button:disabled {
 .project-space {
   position: relative;
   height: 263px;
-  perspective: 1100px;
-  perspective-origin: 50% 40%;
   isolation: isolate;
 }
+/* Paint each 3D object as one ordered layer, including on mobile WebKit. */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  perspective: 950px;
+  perspective-origin: 50% 40%;
+  transform-style: flat;
+  isolation: isolate;
+  pointer-events: none;
+}
+.scene-layer--chamber {
+  z-index: 0;
+}
+.scene-layer--preview {
+  z-index: 1;
+}
+.scene-layer--portal {
+  z-index: 2;
+}
 .chamber {
+  --chamber-depth: 90px;
   position: absolute;
   inset: 16px 7px 24px;
-  transform: rotateX(8deg) rotateY(-11deg);
+  transform: rotateX(-12deg) rotateY(12deg);
   transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.chamber:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #a3afcd66;
+  border-radius: 9px;
+  box-shadow:
+    0 18px 26px #070b224d,
+    inset 0 0 0 2px #ffffff06;
+  pointer-events: none;
+}
 .chamber-back {
   position: absolute;
-  inset: 0 17px 24px 1px;
-  border: 1px solid #4c55716e;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #252d45 0%, #171d32 74%);
+  inset: 0;
+  border: 1px solid #61708c66;
+  border-radius: 8px;
+  background:
+    linear-gradient(#7383a00a 1px, transparent 1px),
+    linear-gradient(90deg, #7383a00a 1px, transparent 1px),
+    radial-gradient(ellipse at 85% 45%, color-mix(in srgb, var(--project-color) 12%, #141a2c), #111628 80%);
+  background-size: 25px 25px, 25px 25px, auto;
   box-shadow:
-    inset 7px 8px 25px #070b2266,
-    inset -1px -1px 1px #ffffff09;
-  transform: translateZ(-25px);
+    inset 12px 14px 35px #060918b3,
+    inset -1px -1px 1px #ffffff0f;
+  transform: translateZ(calc(-1 * var(--chamber-depth)));
 }
 .chamber-back:before {
   content: "";
   position: absolute;
   inset: 14px;
-  border: 1px solid #ffffff06;
+  border: 1px solid #a6b7da12;
   border-radius: 5px;
 }
 .chamber-floor {
   position: absolute;
-  left: 1px;
-  right: 17px;
+  left: 0;
+  right: 0;
   bottom: 0;
-  height: 47px;
-  background: linear-gradient(155deg, #333d56, #20283d);
-  clip-path: polygon(0 0, 100% 0, 94% 100%, 8% 100%);
-  border-top: 1px solid #505b73;
-  border-bottom: 1px solid #55607830;
-  box-shadow: 0 15px 20px #090c20;
+  height: var(--chamber-depth);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 32px, #a8b8d41a 32px 33px),
+    linear-gradient(#20283e, #465471);
+  border: 1px solid #8294b65c;
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+}
+.chamber-ceiling {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--chamber-depth);
+  border: 1px solid #6d7b9c66;
+  background: linear-gradient(#3b4761, #1c2337);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
 }
 .chamber-wall {
   position: absolute;
   right: 0;
   top: 0;
   bottom: 0;
-  width: 20px;
-  background: linear-gradient(90deg, #283249, #303a53);
-  clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
-  border-left: 1px solid #55617850;
+  width: var(--chamber-depth);
+  background: linear-gradient(90deg, #1a2236, #4c5b78);
+  border: 1px solid #7d90b459;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+.chamber-wall--left {
+  right: auto;
+  left: 0;
+  background: linear-gradient(90deg, #303c56, #151b2d);
+  transform-origin: left center;
+  transform: rotateY(90deg);
 }
 .chamber-line {
   position: absolute;
@@ -418,13 +506,14 @@ button:disabled {
   position: absolute;
   top: 32px;
   left: 24px;
-  right: 47px;
+  right: 67px;
   height: 185px;
   transform-style: preserve-3d;
-  transform: translate3d(0, 8px, -15px) rotateX(5deg) rotateY(-11deg)
+  transform: translate3d(0, 3px, 12px) rotateX(5deg) rotateY(-11deg)
     rotateZ(1deg);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+  z-index: 2;
 }
 .project-drag {
   position: relative;
@@ -446,6 +535,7 @@ button:disabled {
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
+  pointer-events: auto;
 }
 .project-preview:active {
   cursor: grabbing;
@@ -511,7 +601,7 @@ button:disabled {
     rotateY(calc(-4deg + var(--tilt-y))) rotateZ(-1deg);
 }
 .project-card:is(.is-active, :focus-within) .chamber {
-  transform: rotateX(5deg) rotateY(-9deg);
+  transform: rotateX(-9deg) rotateY(9deg);
 }
 .project-card:is(.is-active, :focus-within) .chamber-line {
   opacity: 0.6;
@@ -521,23 +611,90 @@ button:disabled {
 }
 .portal {
   position: absolute;
-  right: 4px;
-  top: 49px;
-  width: 48px;
-  height: 155px;
-  transform: rotateY(-28deg) rotateZ(6deg) scale(0.45);
+  right: 2px;
+  top: 36px;
+  width: 65px;
+  height: 181px;
+  transform: translateZ(50px);
   opacity: 0;
-  transition:
-    opacity 0.35s,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.35s;
   pointer-events: none;
   transform-style: preserve-3d;
-  z-index: 2;
+  z-index: 3;
   color: var(--project-color);
 }
-.project-card:is(.is-active, :focus-within) .portal {
+.project-card:is(.is-in-view, .is-entering) .portal {
   opacity: 1;
-  transform: rotateY(-28deg) rotateZ(6deg) scale(1);
+}
+.portal-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--project-color) 75%, #fff);
+  border-radius: 50%;
+  color: var(--project-color);
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff 0%,
+    color-mix(in srgb, var(--project-color) 65%, #fff) 12%,
+    var(--project-color) 35%,
+    color-mix(in srgb, var(--project-color) 40%, #14182f) 68%,
+    #080c1f 100%
+  );
+  box-shadow:
+    inset -8px -10px 13px #070b2280,
+    inset 3px 3px 6px #ffffff60,
+    0 0 20px color-mix(in srgb, var(--project-color) 40%, transparent);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s;
+}
+.portal-orb:before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor, transparent 70%);
+  filter: blur(7px);
+  opacity: 0.22;
+  pointer-events: none;
+  animation: orb-breathe 3.5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.project-card.is-in-view .portal-orb {
+  pointer-events: auto;
+}
+.project-card.is-in-view .portal-orb:before {
+  animation-play-state: running;
+}
+.project-card:is(.is-portal-opening, .is-entering) .portal-orb {
+  transform: translate(-50%, -50%) scale(0.35, 2.5);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes orb-breathe {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.42; }
+}
+.portal-vortex {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-72deg) rotateZ(5deg) scale(0.3, 0.25);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s;
+}
+.project-card:is(.is-portal-opening, .is-entering) .portal-vortex {
+  transform: rotateY(-12deg) rotateZ(5deg) scale(1);
+  opacity: 1;
 }
 .portal-halo {
   position: absolute;
@@ -554,6 +711,7 @@ button:disabled {
   position: absolute;
   inset: 4px 6px;
   border-radius: 50%;
+  overflow: hidden;
   background: radial-gradient(
     ellipse at 64% 50%,
     #060a1f 35%,
@@ -566,6 +724,17 @@ button:disabled {
     inset -3px 0 8px var(--project-color),
     0 0 14px color-mix(in srgb, var(--project-color) 65%, transparent);
 }
+.portal-core:after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, transparent 15%, var(--project-color) 32%, transparent 48%, #ffffff8c 65%, transparent 82%);
+  mask-image: radial-gradient(ellipse, transparent 35%, #000 72%);
+  opacity: 0.55;
+  animation: portal-swirl 7s linear infinite;
+  animation-play-state: paused;
+}
 .portal-ring {
   position: absolute;
   inset: 0;
@@ -577,13 +746,26 @@ button:disabled {
   opacity: 0.9;
 }
 .portal-ring--inner {
-  inset: 8px -7px;
-  opacity: 0.35;
-  transform: rotate(7deg);
+  inset: 9px -8px;
+  opacity: 0.65;
+  animation: portal-orbit 7s linear infinite reverse;
+  animation-play-state: paused;
 }
 .portal-ring--outer {
-  inset: -9px 2px;
-  transform: rotate(-6deg);
+  inset: -9px -2px;
+  animation: portal-orbit 5s linear infinite;
+  animation-play-state: paused;
+}
+.project-card:is(.is-portal-opening, .is-entering) .portal-ring,
+.project-card:is(.is-portal-opening, .is-entering) .portal-core:after {
+  animation-play-state: running;
+}
+@keyframes portal-orbit {
+  from { transform: rotateZ(-7deg) rotateY(0deg); }
+  to { transform: rotateZ(-7deg) rotateY(360deg); }
+}
+@keyframes portal-swirl {
+  to { transform: rotate(360deg); }
 }
 .portal-spark {
   position: absolute;
@@ -598,13 +780,17 @@ button:disabled {
 }
 .portal-label {
   position: absolute;
-  bottom: -31px;
+  top: calc(50% + 34px);
   left: -5px;
   right: -5px;
   text-align: center;
   font-size: 9px;
   transform: rotate(-6deg);
   white-space: nowrap;
+  transition: top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:is(.is-portal-opening, .is-entering) .portal-label {
+  top: calc(100% + 20px);
 }
 .is-dragging .portal-halo {
   opacity: 0.85;
@@ -1144,11 +1330,7 @@ button:disabled {
     height: 90px;
   }
   .studio-intro {
-    padding: 38px 0 35px;
-  }
-  .intro-copy h1 {
-    font-size: clamp(46px, 5vw, 70px);
-    line-height: 1.32;
+    padding: 32px 0 30px;
   }
   .gallery-toolbar {
     margin-top: 20px;
@@ -1168,9 +1350,6 @@ button:disabled {
   }
   .studio-intro {
     padding: 25px 0 26px;
-  }
-  .intro-copy h1 {
-    font-size: 58px;
   }
   .intro-note p {
     margin: 14px 0 8px;
@@ -1199,8 +1378,8 @@ button:disabled {
     top: 28px;
   }
   .portal {
-    height: 145px;
-    top: 42px;
+    height: 165px;
+    top: 32px;
   }
 }
 @media (min-width: 1500px) {
@@ -1212,12 +1391,13 @@ button:disabled {
     top: 35px;
   }
   .portal {
-    height: 170px;
-    top: 53px;
+    width: 72px;
+    height: 196px;
+    top: 39px;
   }
   .studio-intro {
-    padding-top: 55px;
-    padding-bottom: 45px;
+    padding-top: 42px;
+    padding-bottom: 38px;
   }
 }
 @media (max-width: 1150px) {
@@ -1233,12 +1413,15 @@ button:disabled {
   .preview-lift {
     height: 158px;
     left: 17px;
-    right: 39px;
+    right: 58px;
+  }
+  .chamber {
+    --chamber-depth: 82px;
   }
   .portal {
-    width: 40px;
-    height: 135px;
-    top: 42px;
+    width: 55px;
+    height: 157px;
+    top: 32px;
     right: 0;
   }
   .project-meta {
@@ -1285,11 +1468,8 @@ button:disabled {
     height: 90px;
   }
   .studio-intro {
-    padding: 48px 0;
+    padding: 32px 0;
     gap: 30px;
-  }
-  .intro-copy h1 {
-    font-size: 53px;
   }
   .intro-note p {
     font-size: 13px;
@@ -1310,12 +1490,12 @@ button:disabled {
   .preview-lift {
     height: 181px;
     left: 23px;
-    right: 45px;
+    right: 65px;
   }
   .portal {
-    width: 45px;
-    height: 155px;
-    top: 47px;
+    width: 61px;
+    height: 179px;
+    top: 34px;
   }
   .work-heading h2 {
     font-size: 19px;
@@ -1438,13 +1618,11 @@ button:disabled {
   }
   .studio-intro {
     grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 40px 2px 44px;
+    gap: 20px;
+    padding: 24px 2px 30px;
   }
   .intro-copy h1 {
-    font-size: 48px;
-    letter-spacing: -1.5px;
-    line-height: 1.45;
+    letter-spacing: -0.5px;
   }
   .intro-note {
     display: grid;
@@ -1533,16 +1711,17 @@ button:disabled {
   .preview-lift {
     top: 37px;
     left: 25px;
-    right: 51px;
+    right: 73px;
     height: 194px;
   }
   .chamber {
+    --chamber-depth: 90px;
     inset: 19px 8px 25px;
   }
   .portal {
-    width: 49px;
-    height: 165px;
-    top: 54px;
+    width: 70px;
+    height: 190px;
+    top: 40px;
     right: 3px;
   }
   .project-meta {
@@ -1754,9 +1933,6 @@ button:disabled {
   .studio-brand {
     font-size: 26px;
   }
-  .intro-copy h1 {
-    font-size: 44px;
-  }
   .project-space {
     height: 250px;
   }
@@ -1764,12 +1940,15 @@ button:disabled {
     height: 170px;
     top: 32px;
     left: 21px;
-    right: 43px;
+    right: 63px;
+  }
+  .chamber {
+    --chamber-depth: 76px;
   }
   .portal {
-    height: 147px;
-    top: 47px;
-    width: 43px;
+    height: 168px;
+    top: 35px;
+    width: 60px;
   }
   .project-name h3 {
     font-size: 15px;

@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="نمونه‌های منوی دیجیتال، طراحی‌شده برای تجربه در موبایل.">
+  <title>نمونه منوهای دیجیتال | Menu</title>
+  <meta name="theme-color" content="#f6e3cf">
+  <link rel="stylesheet" href="{% static 'menu/portfolio/digital-menus.css' %}">
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="topbar">
+      <h1 class="brand" dir="ltr">Menu</h1>
+      <a class="browse" href="#menus">دیدن نمونه‌ها</a>
+    </header>
+    <main>
+      <section class="intro" aria-label="منوهای دیجیتال">
+        <img class="intro-image" src="{% static 'menu/portfolio/digital-menu-hero.png' %}" alt="کتاب منو و نمونهٔ منوی دیجیتال روی گوشی" width="941" height="1672" fetchpriority="high">
+      </section>
+      <section class="collection" id="menus" aria-labelledby="gallery-title">
+        <div class="collection-heading">
+          <h2 id="gallery-title">نمونه منوها</h2>
+          <div class="layouts" role="group" aria-label="چیدمان منوها">
+            <label>
+              <input type="radio" name="layout" value="large" aria-label="تک‌ستونه" checked>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1.5"/><rect x="2" y="11" width="16" height="7" rx="1.5"/></svg>
+            </label>
+            <label>
+              <input type="radio" name="layout" value="compact" aria-label="دو ستونه">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+            </label>
+          </div>
+        </div>
+        <div class="grid">
+          {% for project in projects %}
+          <article class="menu-card" style="--card-color: {{ project.color }}">
+            <a class="preview" href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-label="مشاهدهٔ {{ project.name }} در صفحهٔ جدید">
+              <div class="phone"><div class="phone-speaker" aria-hidden="true"></div><img src="{% static project.mobile %}" alt="نمای موبایل {{ project.name }}" loading="lazy" width="390" height="844"></div>
+              <span class="open-icon" aria-hidden="true">نمایش</span>
+            </a>
+            <div class="card-info">
+              <div>
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.category }}</p>
+              </div>
+              <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-label="دیدن منوی {{ project.name }} در صفحهٔ جدید">دیدن منو</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://wa.me/989194131050" target="_blank" rel="noopener noreferrer">سفارش در واتس‌اپ</a>
+      <a href="#top">بازگشت به بالا</a>
+    </footer>
+  </div>
+</body>
+</html>

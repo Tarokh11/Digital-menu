@@ -1,0 +1,101 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block base_styles %}{% endblock %}
+{% block theme_color %}#efeff8{% endblock %}
+{% block styles %}
+<link rel="icon" href="{% static 'menu/portfolio/mark.svg' %}">
+<link rel="stylesheet" href="{% static 'menu/portfolio/showcase.css' %}">
+<meta property="og:title" content="{{ shop_name }}">
+<meta property="og:description" content="{{ page_description }}">
+{% endblock %}
+{% block content %}
+<header class="mast wrap" id="top">
+  <a class="wordmark" dir="ltr" href="{% url 'home_v2' %}"><i></i>tarokh<span>.</span></a>
+  <nav>
+    <a href="{% url 'home_v2' %}#work">پروژه‌ها</a>
+    <a href="#contact">تماس با من</a>
+  </nav>
+  <a class="cta" href="https://wa.me/989194131050" target="_blank" rel="noopener">شروع همکاری</a>
+</header>
+<main class="wrap">
+{% if project %}
+  <a class="back" href="{% url 'home_v2' %}#{{ project.slug }}">بازگشت به فهرست</a>
+  <article class="case" style="--tone:{{ project.color }}">
+    <div class="info">
+      <small>{{ project.category }}</small>
+      <h1>{{ project.name }}</h1>
+      <p>{{ project.description }}</p>
+      <ul>{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+      <a class="cta" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">مشاهدهٔ نسخهٔ زنده</a>
+    </div>
+    <div class="viewer">
+      <div class="stage">
+        <a class="desktop" href="{% static project.desktop %}" aria-label="بزرگ‌نمایی دسکتاپ"><img src="{% static project.desktop %}" alt="نمای دسکتاپ {{ project.name }}"></a>
+        <a class="mobile" href="{% static project.mobile %}" aria-label="بزرگ‌نمایی موبایل"><img src="{% static project.mobile %}" alt="نمای موبایل {{ project.name }}"></a>
+      </div>
+      <div class="zoom" hidden><button>بزرگ‌نمایی دسکتاپ</button><button>بزرگ‌نمایی موبایل</button></div>
+    </div>
+  </article>
+  {% if has_neighbors %}
+  <nav class="step" aria-label="مرور پروژه‌ها">
+    <a href="{% url 'project_v2' previous.slug %}"><small>پروژهٔ قبلی</small>{{ previous.name }}</a>
+    <a href="{% url 'project_v2' next.slug %}"><small>پروژهٔ بعدی</small>{{ next.name }}</a>
+  </nav>
+  {% endif %}
+  <dialog aria-label="پیش‌نمایش پروژه">
+    <button aria-label="بستن">×</button>
+    <img alt="">
+  </dialog>
+{% else %}
+  <section class="intro">
+    <div>
+      <h1>طراحی و توسعهٔ وب</h1>
+      <p>من تارخ‌ام. برای فروشگاه‌ها، کافه‌ها و کسب‌وکارهای مستقل وب‌سایت طراحی می‌کنم و می‌سازم.</p>
+      <a class="tour" href="{% url 'project_v2' projects.0.slug %}">نمایش پروژه‌ها</a>
+    </div>
+    <div class="fan">
+      {% for item in featured %}
+      <a href="{% url 'project_v2' item.slug %}" aria-label="{{ item.name }}"><img src="{% static item.mobile %}" alt="" width="390" height="844"></a>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="work">
+    <div class="heading">
+      <h2>نمونه‌کارها <sup>{{ projects|length }}</sup></h2>
+      <div class="modes" role="group" aria-label="حالت پیش‌نمایش" hidden>
+        <button data-mode="both" aria-pressed="true">هر دو</button>
+        <button data-mode="desktop" aria-pressed="false">دسکتاپ</button>
+        <button data-mode="mobile" aria-pressed="false">موبایل</button>
+      </div>
+    </div>
+    <nav class="filters" aria-label="نوع پروژه" hidden>
+      <button data-group="all" aria-pressed="true">همه</button>
+      <button data-group="shop" aria-pressed="false">فروشگاه</button>
+      <button data-group="menu" aria-pressed="false">منوی دیجیتال</button>
+      <button data-group="food" aria-pressed="false">کافه و غذا</button>
+      <button data-group="guide" aria-pressed="false">سایت معرفی</button>
+    </nav>
+    <div class="grid">
+      {% for item in projects %}
+      <a id="{{ item.slug }}" class="tile" data-kind="{{ item.group }}" href="{% url 'project_v2' item.slug %}" style="--tone:{{ item.color }}">
+        <div class="stage">
+          <div class="desktop"><img data-skeleton-image src="{% static item.desktop %}" width="1365" height="900" alt="" {% if forloop.counter > 2 %}loading="lazy"{% endif %}></div>
+          <div class="mobile"><img data-skeleton-image src="{% static item.mobile %}" width="390" height="844" alt="" {% if forloop.counter > 2 %}loading="lazy"{% endif %}></div>
+        </div>
+        <div class="caption"><div><small>{{ item.category }}</small><h3>{{ item.name }}</h3></div><span aria-hidden="true">+</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>دربارهٔ پروژه‌ات بگو.</h2>
+    <a dir="ltr" href="mailto:tarokhh101@gmail.com">tarokhh101@gmail.com</a>
+    <a class="cta" href="https://wa.me/989194131050" target="_blank" rel="noopener">گفت‌وگو در واتس‌اپ</a>
+    <a href="#top">بازگشت به بالا</a>
+  </div>
+</footer>
+{% endblock %}
+{% block scripts %}<script src="{% static 'menu/portfolio/showcase.js' %}" defer></script>{% endblock %}

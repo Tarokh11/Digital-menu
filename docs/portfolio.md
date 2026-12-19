@@ -1,18 +1,21 @@
 # Interactive portfolio
 
-The homepage on `personal_page` is a Persian portfolio with six projects per gallery page. All 16 previous destinations remain in the catalogue. Other menu routes keep their own styles and behavior.
+The homepage on `personal_page` is a Persian portfolio with six projects per gallery page. The catalogue contains 18 destinations, including the Khanechin and Hoodie stores. Other menu routes keep their own styles and behavior.
 
 ## Update projects
 
 `menu/portfolio.py` contains the project name, category, destination, portal color, introduction and three feature statements. Each project uses two actual screenshots under `menu/static/menu/portfolio/projects/`: `<slug>-desktop.jpg` (1365 × 900) and `<slug>-mobile.jpg` (390 × 844).
 
-The server renders working live-site anchors, then `portfolio.js` enhances them with filtering, paging, CSS 3D chambers, GSAP/Draggable interactions and a native modal project reveal. Add a project with a unique slug and both screenshots. Set the total label in the template and update the existing catalogue test when the number of projects changes.
+The server renders working live-site anchors, then `portfolio.js` enhances them with filtering, paging, CSS 3D chambers, GSAP/Draggable interactions and a native modal project reveal. Add a project with a unique slug and both screenshots. The total label uses the catalogue length. Update the existing catalogue and browser tests when the number of projects changes.
 
 ## Interaction
 
-- Hover or keyboard focus raises the preview and reveals the portal.
-- Drag right to the portal and release to open the project introduction. A short or leftward drag returns the preview.
-- Click/tap the image or the arrow button to reach the same introduction.
+- Hover or keyboard focus raises the preview. A shaded, glowing orb appears while its scene intersects the middle 64% of the viewport and fades as scrolling carries it past. Scrolling and hovering keep the portal folded.
+- The chamber has a recessed back, two side walls, a ceiling and a gridded floor, with a front rim to make its depth visible.
+- Drag right toward the orb to unfold the full portal; release past the threshold to enter the project introduction. A cancelled or leftward drag returns the preview and folds the portal into its orb.
+- Click/tap the orb, image or arrow button to unfold the portal before the preview falls in. A capture handler runs before Draggable so intercepted clicks cannot follow the fallback live-site link. Closing the introduction restores the resting orb.
+- Chamber, preview and portal each have a separate perspective layer. The portal is painted last, above the other two objects, instead of competing with their 3D surfaces.
+- The fall and zoom sequence runs at 2 times its original duration on desktop and 3.2 times on touch devices or narrow layouts (about 1.6 and 2.5 seconds before the introduction opens), half the previous duration.
 - Vertical touch gestures continue to scroll the page.
 - The reveal shows desktop/mobile screenshots, three features, a live-site link and a contextual WhatsApp link.
 - Escape or the return button closes the reveal and restores focus.

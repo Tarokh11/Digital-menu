@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 ASSETS_DIR = PUBLIC_DIR / "assets"
+STANDALONE_ASSETS_DIR = PUBLIC_DIR.parents[2] / "jam-menu" / "public" / "assets"
 MENU_PAGES = {"/", "/menu-display/", "/menu-display/index.html", "/menu-copy/", "/menu-copy/index.html", "/menu-descriptions/", "/menu-descriptions/index.html", "/jam-hub/", "/jam-hub/index.html", "/menu-horizontal/", "/menu-horizontal/index.html", "/menu-popup/", "/menu-popup/index.html"}
 MENU_PAGES.update(f"/menu-grid-{n}/{suffix}" for n in range(1, 5) for suffix in ("", "index.html"))
 MENU_PAGES.update(f"/menu-descriptions-{n}/{suffix}" for n in (1, 2) for suffix in ("", "index.html"))
@@ -31,12 +32,21 @@ STANDALONE_ORDER_PAGES = {
     "/standalone/order-photos-amber-only/",
     "/standalone/order-photos-open-grid/",
     "/standalone/order-photos-open-grid-cream/",
+    "/standalone/order-photos-open-grid-cream-only/",
     "/standalone/order-photos-open-grid-cream-3/",
     "/standalone/order-photos-open-grid-cream-categories/",
+    "/standalone/order-photos-open-grid-cream-categories-all/",
 }
 
 
 class MenuHandler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        translated = Path(super().translate_path(path))
+        local_mount = PUBLIC_DIR / "standalone" / "assets"
+        if translated.is_relative_to(local_mount):
+            return str(STANDALONE_ASSETS_DIR / translated.relative_to(local_mount))
+        return str(translated)
+
     def end_headers(self):
         path = getattr(self, "path", "").partition("?")[0]
         if path in MENU_PAGES or path.endswith((".css", ".js")):
@@ -73,6 +83,8 @@ class MenuHandler(SimpleHTTPRequestHandler):
 
         asset = Path(self.translate_path(self.path)).resolve()
         if path.startswith("/assets/") and asset.is_relative_to(ASSETS_DIR) and asset.is_file():
+            return super().send_head()
+        if path.startswith("/standalone/assets/") and asset.is_relative_to(STANDALONE_ASSETS_DIR) and asset.is_file():
             return super().send_head()
 
         self.send_error(HTTPStatus.NOT_FOUND)
