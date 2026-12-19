@@ -67,6 +67,40 @@ MENU_LABELS = {
     "vita-orange": ("ویتا پرتقالی", "آبمیوه با تم تیره"),
 }
 
+ADDITIONAL_DIGITAL_MENUS = [
+    ("mito-details", "میتو؛ جزئیات غذا", "پیتزا و پاستا", "https://pizza.tarokh11.ir/mito/details", "#cbdacb"),
+    ("mito-orbit", "میتو؛ چیدمان کشیده", "پیتزا و پاستا", "https://pizza.tarokh11.ir/mito/orbit-tall", "#cbdacb"),
+    ("mito-cream", "میتو؛ کرمی", "پیتزا و پاستا", "https://pizza.tarokh11.ir/mito/cream", "#e9dfcb"),
+    ("mito", "پیتزا میتو", "پیتزا و پاستا", "https://pizza.tarokh11.ir/mito", "#cbdacb"),
+    ("jam-descriptions-2", "جم؛ توضیحات نوشیدنی‌ها", "آبمیوه و بستنی", "https://list.tarokh11.ir/menu-descriptions-2/", "#e8ddd1"),
+    ("jam-pop", "آبمیوه ویتا؛ رنگی", "آبمیوه و بستنی", "https://list.tarokh11.ir/assets/jam-pop/index.html", "#f4cba9"),
+    ("jam-clear", "جم؛ چیدمان قبلی", "آبمیوه و بستنی", "https://list.tarokh11.ir/assets/jam-clear-grid/index.html", "#c9e6d9"),
+    ("jam-sun", "آفتاب جم", "آبمیوه و بستنی", "https://list.tarokh11.ir/assets/jam-sun/index.html", "#f7d8a8"),
+    ("jam-details", "جم؛ منوی توضیحات‌دار", "آبمیوه و بستنی", "https://list.tarokh11.ir/details/", "#e8ddd1"),
+]
+
+
+MENU_NOTES = {
+    "mito-details": ("معرفی هر غذا", "ترکیبات پیتزا", "جست‌وجوی غذا"),
+    "mito-orbit": ("تصویر بزرگ غذا", "چیدمان عمودی", "مرور دسته‌ها"),
+    "mito-cream": ("زمینهٔ کرمی", "پیتزاهای ویژه", "فهرست تصویری"),
+    "mito": ("پیتزاهای کلاسیک", "عکس هر پیتزا", "انتخاب دسته"),
+    "jam-descriptions-2": ("معرفی طعم‌ها", "عکس نوشیدنی", "جست‌وجوی سریع"),
+    "jam-pop": ("طرح رنگی", "انتخاب دسته", "نوشیدنی‌های ویژه"),
+    "jam-clear": ("جدول تصویری", "تغییر چیدمان", "جست‌وجوی طعم"),
+    "jam-sun": ("گالری میوه‌ها", "رنگ‌های گرم", "مرور دسته‌ها"),
+    "jam-details": ("شرح ترکیبات", "قیمت هر آیتم", "تغییر چیدمان"),
+    "white": ("غذا و نوشیدنی", "تصویر هر آیتم", "جزئیات غذا"),
+    "vita-blue": ("انتخاب رنگ", "دسته‌بندی طعم‌ها", "تصاویر متحرک"),
+    "pizza": ("پیتزا و ساندویچ", "معرفی هر غذا", "جست‌وجوی سریع"),
+    "vita-local": ("آبمیوه‌های تازه", "ترکیبات هر لیوان", "قیمت نوشیدنی"),
+    "vita-v1": ("گالری نوشیدنی", "گروه‌بندی طعم‌ها", "معرفی ترکیبات"),
+    "vita-v2": ("فهرست عمودی", "عکس هر لیوان", "قیمت و ترکیبات"),
+    "vita-v3": ("چهار تم رنگی", "سبد انتخاب‌ها", "جمع قیمت‌ها"),
+    "vita-classic": ("چهل طعم", "ترکیبات نوشیدنی", "قیمت هر لیوان"),
+    "vita-orange": ("تصویرسازی میوه", "حرکت با اسکرول", "فهرست نوشیدنی"),
+}
+
 
 def digital_menus(request):
     menus = []
@@ -74,8 +108,16 @@ def digital_menus(request):
         if project["group"] == "menu":
             name, category = MENU_LABELS.get(project["slug"], (project["name"], project["category"]))
             menus.append({**project, "name": name, "category": category})
+    new_menus = [{
+        "slug": slug, "name": name, "category": category, "url": url, "color": color,
+        "mobile": f"menu/portfolio/projects/{slug}-mobile.jpg",
+    } for slug, name, category, url, color in ADDITIONAL_DIGITAL_MENUS]
+    menus = new_menus + menus
     last_positions = {"vita-classic": 1, "vita-orange": 2}
     menus.sort(key=lambda project: last_positions.get(project["slug"], 0))
+    for index, item in enumerate(menus, 1):
+        item["notes"] = MENU_NOTES.get(item["slug"], item.get("features", []))
+        item["folio"] = f"{index:02}".translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
     return render(request, "pages/digital_menus.html", {"projects": menus})
 
 

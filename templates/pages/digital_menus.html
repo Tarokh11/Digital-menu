@@ -24,11 +24,11 @@
           <h2 id="gallery-title">نمونه منوها</h2>
           <div class="layouts" role="group" aria-label="چیدمان منوها">
             <label>
-              <input type="radio" name="layout" value="large" aria-label="تک‌ستونه" checked>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1.5"/><rect x="2" y="11" width="16" height="7" rx="1.5"/></svg>
+              <input type="radio" name="layout" value="large" aria-label="نمای دفتر" checked>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="16" rx="1.5"/><rect x="11" y="2" width="7" height="16" rx="1.5"/></svg>
             </label>
             <label>
-              <input type="radio" name="layout" value="compact" aria-label="دو ستونه">
+              <input type="radio" name="layout" value="compact" aria-label="مرور سریع">
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
             </label>
           </div>
@@ -38,13 +38,15 @@
           <article class="menu-card" style="--card-color: {{ project.color }}">
             <a class="preview" href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-label="مشاهدهٔ {{ project.name }} در صفحهٔ جدید">
               <div class="phone"><div class="phone-speaker" aria-hidden="true"></div><img src="{% static project.mobile %}" alt="نمای موبایل {{ project.name }}" loading="lazy" width="390" height="844"></div>
-              <span class="open-icon" aria-hidden="true">نمایش</span>
+
             </a>
             <div class="card-info">
+              <span class="folio">{{ project.folio }}</span>
               <div>
                 <h3>{{ project.name }}</h3>
                 <p>{{ project.category }}</p>
               </div>
+              <ul>{% for note in project.notes %}<li>{{ note }}</li>{% endfor %}</ul>
               <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-label="دیدن منوی {{ project.name }} در صفحهٔ جدید">دیدن منو</a>
             </div>
           </article>
